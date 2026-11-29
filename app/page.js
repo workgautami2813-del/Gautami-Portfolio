@@ -29,7 +29,7 @@ export default function Home() {
       <section className="block" id="work" aria-labelledby="work-title">
         <div className="head">
           <h2 id="work-title">Selected work</h2>
-          <p>Three projects that show how I think: the problem, the decisions, and what changed.</p>
+          <p>Four projects that show how I think: the problem, the decisions, and what changed.</p>
         </div>
         <div className="work">
           {projects.map((p) => (

@@ -180,6 +180,161 @@ export const projects = [
     ],
   },
   {
+    slug: "booking-engine",
+    color: "booking",
+    wide: true,
+    art: "flow",
+    cardImage: { src: "/screens/be-d-select-room.webp", alt: "Apycue booking engine on desktop, where a guest picks a room and a rate" },
+    period: "2025 – now",
+    tags: "Booking engine · Web and mobile",
+    cardTitle: "Apycue booking engine: from search to confirmation",
+    cardText:
+      "The booking flow on a hotel's own website, designed for desktop and for phones.",
+    chips: ["Apycue", "Aug 2025 – now"],
+    title: "Designing the booking engine for hotel websites, on desktop and mobile",
+    intro:
+      "A guest who visits a hotel's website should be able to book in a few taps. The booking engine is where they pick dates, choose a room, add extras and get a confirmation. I designed the whole flow for desktop and for phones.",
+    facts: [
+      ["Role", "Only product designer"],
+      ["Scope", "Booking flow, desktop and mobile"],
+      ["Where", "Hotel websites"],
+      ["Tools", "Figma"],
+    ],
+    impact: [
+      ["2", "flows: desktop and mobile web"],
+      ["4", "steps from the home page to the confirmation"],
+      ["4", "popups: room details, coupons, language and currency"],
+    ],
+    sections: [
+      {
+        heading: "The problem",
+        paragraphs: [
+          "Many guests open a hotel's website on their phone. If booking takes too many steps or feels confusing, they leave and book on a travel site, and the hotel pays a commission. The flow had to be short, clear and easy on a small screen.",
+        ],
+      },
+      {
+        heading: "My role",
+        paragraphs: [
+          "I designed the whole flow on my own, for desktop and for phones. I planned the steps, designed every screen and popup, and linked them in a clickable prototype to test the flow before it was built.",
+        ],
+      },
+      {
+        heading: "What I focused on",
+        decisions: [
+          ["Few steps.", "Search, pick a room, add extras and details, then confirm. That is four steps from the home page."],
+          ["Keep the search in view.", "On desktop the search bar stays on screen as the guest scrolls. On mobile, a sheet opens over the page, so changing dates or guests never needs a new page."],
+          ["Always show the price.", "A summary on desktop and a total bar on mobile keep the price in view. A small timer shows how long the price is held."],
+          ["Make offers easy to use.", "Coupons open in a popup. Each one is a ticket with a clear Apply button. When it is applied, it turns green and shows what the guest saves."],
+          ["Plan for the no.", "If no rooms are free, the page says so and suggests nearby dates, so the guest does not have to start again."],
+        ],
+      },
+      {
+        heading: "Desktop",
+        paragraphs: [
+          "The guest starts on the home page, with a search bar over the hotel photo. From there, the search stays close, so they can change dates or guests without going back.",
+        ],
+      },
+      {
+        gallery: [
+          {
+            src: "/screens/be-d-home.webp",
+            title: "Home page with search",
+            caption: "Dates, guests and one Check Availability button sit over the hotel photo. That is all the guest needs to start.",
+            alt: "Hotel home page with a search bar for dates and guests over the hero photo",
+          },
+          {
+            src: "/screens/be-d-home-sticky.webp",
+            title: "Search stays while scrolling",
+            caption: "As the guest reads about rooms, a small bar keeps the dates and guests on screen, with a Check button.",
+            alt: "Hotel home page scrolled to the room cards, with a small search bar fixed at the bottom",
+          },
+          {
+            src: "/screens/be-d-select-room.webp",
+            title: "Choose a room and a rate",
+            caption: "Each room shows its photo, its size and its rates. The summary on the right keeps the price, the coupon and the timer in view.",
+            alt: "Booking engine page listing rooms and rate plans, with a stay summary on the right",
+          },
+          {
+            src: "/screens/be-d-popups.webp",
+            title: "Room details and coupons",
+            caption: "Both open in a popup on top of the page, so the guest never loses their place.",
+            alt: "A room details popup next to a coupon popup showing coupon tickets",
+          },
+          {
+            src: "/screens/be-d-language-currency.webp",
+            title: "Language and currency",
+            caption: "Two small popups in the header. The guest picks one and carries on.",
+            alt: "Language and currency popups with a search box and a list",
+          },
+          {
+            src: "/screens/be-d-addons.webp",
+            title: "Add extras and guest details",
+            caption: "The guest picks extras like airport transfer, fills in a short form and chooses to pay online or at the hotel.",
+            alt: "Booking page with extras, a guest details form and a mode of payment choice",
+          },
+          {
+            src: "/screens/be-d-confirm.webp",
+            title: "Booking confirmed",
+            caption: "A short summary and the booking ID. The guest can download the voucher or share it on WhatsApp or by email.",
+            alt: "Booking confirmed page with a summary, the booking ID and a download voucher button",
+          },
+          {
+            src: "/screens/be-d-no-rooms.webp",
+            title: "When no rooms are free",
+            caption: "A clear message, then nearby dates with the lowest price for each, so the guest can try another day.",
+            alt: "No rooms available page with a row of nearby dates and prices",
+          },
+        ],
+      },
+      {
+        heading: "Mobile",
+        paragraphs: [
+          "On a phone, the same flow uses bottom sheets and large buttons. The guest stays on the page they are on until it is time to book.",
+        ],
+      },
+      {
+        gallery: [
+          {
+            src: "/screens/be-m-dates.webp",
+            title: "Pick dates and guests",
+            caption: "Tap Book Your Stay and a sheet slides up. The guest picks dates, then rooms and guests. If there are children, the sheet asks for their ages.",
+            alt: "Four mobile screens: the home page, a calendar sheet, dates selected, and the guests picker",
+          },
+          {
+            src: "/screens/be-m-guests.webp",
+            title: "Guests and children",
+            caption: "The guest sets rooms, adults and children. Each child gets an age picker. After a few children the list scrolls, and the Check Availability button stays in view.",
+            alt: "Four mobile screens showing the guests picker with 2, 3, 4 and 5 children",
+          },
+          {
+            src: "/screens/be-m-rooms.webp",
+            title: "Choose a room",
+            caption: "Rooms sit in one list. The dates and guests stay at the top, and the total with a Book Now button stays at the bottom. Room details and photos open in sheets.",
+            alt: "Four mobile screens: the room list, the search sheet, room details and room photos",
+          },
+          {
+            src: "/screens/be-m-checkout.webp",
+            title: "Complete the booking",
+            caption: "The guest adds extras, applies a coupon and fills in their details. The last screen shows the booking ID and the total paid.",
+            alt: "Four mobile screens: extras, coupons, an applied coupon and the booking confirmation",
+          },
+          {
+            src: "/screens/be-m-extras.webp",
+            title: "Payment and coupon code",
+            caption: "The guest picks Pay Online or Pay at Hotel in a sheet. They can also type a coupon code, or pick one from the list, and the total stays at the bottom.",
+            alt: "Three mobile screens: the mode of payment sheet, a coupon code entered, and extras with the total bar",
+          },
+        ],
+      },
+      {
+        heading: "What I learned",
+        paragraphs: [
+          "A booking flow works when the guest never feels lost. That meant keeping the price, the dates and the next step in view on every screen, on a big screen and on a small one.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "hotel-templates",
     color: "hotel",
     art: "sites",
