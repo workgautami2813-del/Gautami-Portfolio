@@ -384,9 +384,9 @@ export const projects = [
       },
       { templates: ["city-hotel-template", "resort-template"] },
       {
-        heading: "What is next",
+        heading: "There are more",
         paragraphs: [
-          "City Hotel and Resort are the first two templates I am adding here. The others are built for different kinds of hotels, and they are coming next.",
+          "Here I added two example website templates. I have designed many more, for different categories of hotels. They are live in the Apycue website builder, and with these templates we have already made 30+ websites for hotel clients.",
         ],
       },
     ],
