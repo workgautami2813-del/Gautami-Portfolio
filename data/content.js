@@ -338,43 +338,143 @@ export const projects = [
     slug: "hotel-templates",
     color: "hotel",
     art: "sites",
+    cardImage: { src: "/screens/tpl-city-cover.webp", alt: "City Hotel website template, the home page on desktop" },
     period: "2025 – now",
-    tags: "Website builder",
+    tags: "Website templates",
     cardTitle: "6+ hotel website templates",
     cardText:
-      "The templates behind Apycue's website builder, so any hotel can launch an SEO-friendly site.",
-    chips: ["Apycue", "Website builder"],
-    title: "6+ website templates that let any hotel launch a direct-booking site",
+      "Ready-made websites for hotels. We add the hotel's own content, and the site is ready.",
+    chips: ["Apycue", "Website templates"],
+    title: "Hotel website templates, starting with City Hotel",
     intro:
-      "A hotel's own website is where direct bookings start. I designed the templates behind Apycue's website builder, so hotels get a polished, SEO-friendly site without starting from scratch.",
+      "Every hotel needs a website, but building one from zero takes a lot of time. I design ready-made templates that live inside Apycue. The team picks one that fits the hotel, replaces the content, and the website is ready. City Hotel is the first template I show here.",
     facts: [
-      ["Role", "Sole designer"],
-      ["Output", "6+ templates"],
-      ["Used by", "Apycue's website builder"],
-      ["Focus", "Direct bookings, SEO"],
+      ["Role", "Only product designer"],
+      ["Template", "City Hotel"],
+      ["Pages", "11, on desktop, tablet and mobile"],
+      ["Used in", "Apycue's website builder"],
     ],
     impact: [
-      ["6+", "templates designed for the builder"],
-      ["10+", "hotels onboarded onto Apycue in year one"],
-      ["SEO", "friendly structure built into every template"],
+      ["6+", "templates designed and built"],
+      ["11", "pages in the City Hotel template"],
+      ["3", "screen sizes for every page"],
     ],
     sections: [
       {
         heading: "The problem",
         paragraphs: [
-          "Many independent hotels have outdated websites that send guests to OTAs. They need a site that looks like their brand and pushes guests to book direct, but they don't have a design team.",
+          "A hotel website needs many pages, and most hotels need the same ones: rooms, facilities, a restaurant, a gallery and a way to get in touch. Building all of that from zero for every hotel takes a lot of time and money.",
         ],
       },
       {
-        heading: "Key decisions",
+        heading: "The idea",
+        paragraphs: [
+          "I design each template once, as a complete website that works for any hotel. The team replaces the name, photos, rooms and text with the hotel's own, and the site is ready. Nobody has to design a new website for every client.",
+        ],
+      },
+      {
+        heading: "How we use it",
+        paragraphs: [
+          "Today the Apycue team picks the template and builds the site for each hotel client. We suggest a template by the type of hotel and what it needs, for example a city hotel. Later, hotels will also be able to make a site on their own with the same templates. For now we start with hotel clients we work with directly, so we can help them get it right.",
+        ],
+      },
+      {
+        heading: "What I focused on",
         decisions: [
-          ["Different looks, one system.", "Every template is built on the same components, so a hotel can change its look without rebuilding its content."],
-          ["Booking first.", "Each template keeps the path to a direct booking visible on every page."],
-          ["SEO from the start.", "The page structure is set up for search in the product, so hotels get it without extra work."],
+          ["Easy to change.", "Photos, text, room lists and colours are all made to be replaced. The layout stays the same, so a new site is quick to make."],
+          ["The pages every hotel needs.", "Home, rooms, room details, facilities, dining, experiences, gallery, local attractions, blog and contact."],
+          ["Booking is always close.", "A Book Now button sits in the header of every page, so a guest can start booking from anywhere."],
+          ["Works on every screen.", "Each page is designed for desktop, tablet and mobile, so the site looks right on any device."],
+          ["Matched to the hotel.", "Different hotels need different things, so there is more than one template. The team suggests the one that fits."],
         ],
       },
       {
-        shot: ["Add the template set here", "Show 3–6 template home pages side by side, plus one on mobile."],
+        heading: "City Hotel",
+        paragraphs: [
+          "City Hotel is made for a hotel in a city. It has rooms, a restaurant, local attractions, a blog and more. Below are all 11 pages. Each page is shown on desktop, tablet and mobile, from left to right.",
+        ],
+      },
+      {
+        gallery: [
+          {
+            src: "/screens/tpl-city-home.webp",
+            title: "Home",
+            caption: "The hotel photo comes first. Then why to book direct, rooms, amenities, a gallery, reviews, questions and a map.",
+            alt: "The City Hotel home page on desktop, tablet and mobile",
+          },
+          {
+            src: "/screens/tpl-city-accommodation.webp",
+            title: "Accommodation",
+            caption: "All room types in one place. Each room has its photo, amenities, price and a Book Now button.",
+            alt: "The City Hotel accommodation page on desktop, tablet and mobile",
+          },
+          {
+            src: "/screens/tpl-city-room-details.webp",
+            title: "Room details",
+            caption: "Photos of the room, who it is best for, the price and a full description.",
+            alt: "The City Hotel room details page on desktop, tablet and mobile",
+          },
+          {
+            src: "/screens/tpl-city-facilities.webp",
+            title: "Facilities",
+            caption: "What the hotel offers, shown with photos.",
+            alt: "The City Hotel facilities page on desktop, tablet and mobile",
+          },
+          {
+            src: "/screens/tpl-city-dining.webp",
+            title: "Dining",
+            caption: "The hotel's restaurants, each with a photo and a short description.",
+            alt: "The City Hotel dining page on desktop, tablet and mobile",
+          },
+          {
+            src: "/screens/tpl-city-contact.webp",
+            title: "Contact",
+            caption: "A simple form and the hotel's contact details, so a guest can get in touch.",
+            alt: "The City Hotel contact page on desktop, tablet and mobile",
+          },
+          {
+            src: "/screens/tpl-city-attractions.webp",
+            title: "Local attractions",
+            caption: "Places near the hotel, with the distance to each and a button to get directions.",
+            alt: "The City Hotel local attractions page on desktop, tablet and mobile",
+          },
+          {
+            src: "/screens/tpl-city-blog.webp",
+            title: "Blog",
+            caption: "Stories from the city: a featured story and a list of the latest posts.",
+            alt: "The City Hotel blog page on desktop, tablet and mobile",
+          },
+          {
+            src: "/screens/tpl-city-blog-article.webp",
+            title: "Blog article",
+            caption: "A single story, with the author, the date and photos.",
+            alt: "The City Hotel blog article page on desktop, tablet and mobile",
+          },
+          {
+            src: "/screens/tpl-city-gallery.webp",
+            title: "Gallery",
+            caption: "Photos of the hotel in groups, such as rooms and dining.",
+            alt: "The City Hotel gallery page on desktop, tablet and mobile",
+          },
+          {
+            src: "/screens/tpl-city-experiences.webp",
+            title: "Experiences",
+            caption: "Things for guests to do, like a food walk or a sunset sail.",
+            alt: "The City Hotel experiences page on desktop, tablet and mobile",
+          },
+        ],
+      },
+      {
+        heading: "What is next",
+        paragraphs: [
+          "City Hotel is the first of the templates I am adding here. The others are built for different kinds of hotels, and they are coming next.",
+        ],
+      },
+      {
+        heading: "What I learned",
+        paragraphs: [
+          "A good template is not only a nice design. It has to be easy to change, so that making a new hotel website is quick.",
+        ],
       },
     ],
   },
