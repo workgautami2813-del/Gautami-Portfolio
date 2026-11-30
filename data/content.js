@@ -335,7 +335,66 @@ export const projects = [
     ],
   },
   {
+    slug: "hotel-templates",
+    color: "hotel",
+    art: "sites",
+    cardImage: { src: "/screens/tpl-city-cover.webp", alt: "City Hotel website template, the home page on desktop" },
+    period: "2025 – now",
+    tags: "Website templates",
+    cardTitle: "6+ hotel website templates",
+    cardText:
+      "Ready-made websites for hotels. We add the hotel's own content, and the site is ready.",
+    chips: ["Apycue", "Website templates"],
+    title: "Hotel website templates",
+    intro:
+      "Every hotel needs a website, but building one from zero takes a lot of time. I design ready-made templates that live inside Apycue. The team picks one that fits the hotel, replaces the content, and the website is ready. Two of them are shown here: City Hotel and Resort.",
+    facts: [
+      ["Role", "Only product designer"],
+      ["Templates shown", "City Hotel and Resort"],
+      ["Screens", "Desktop, tablet and mobile"],
+      ["Used in", "Apycue's website builder"],
+    ],
+    impact: [
+      ["6+", "templates designed and built"],
+      ["21", "pages in the two templates shown here"],
+      ["3", "screen sizes for every page"],
+    ],
+    sections: [
+      {
+        heading: "The problem",
+        paragraphs: [
+          "A hotel website needs many pages, and most hotels need the same ones: rooms, facilities, a restaurant, a gallery and a way to get in touch. Building all of that from zero for every hotel takes a lot of time and money.",
+        ],
+      },
+      {
+        heading: "The idea",
+        paragraphs: [
+          "I design each template once, as a complete website that works for any hotel. The team replaces the name, photos, rooms and text with the hotel's own, and the site is ready. Nobody has to design a new website for every client.",
+        ],
+      },
+      {
+        heading: "How we use it",
+        paragraphs: [
+          "Today the Apycue team picks the template and builds the site for each hotel client. We suggest a template by the type of hotel and what it needs, for example a city hotel or a resort. Later, hotels will also be able to make a site on their own with the same templates. For now we start with hotel clients we work with directly, so we can help them get it right.",
+        ],
+      },
+      {
+        heading: "The templates",
+        paragraphs: ["Open a template to see all its pages on desktop, tablet and mobile."],
+      },
+      { templates: ["city-hotel-template", "resort-template"] },
+      {
+        heading: "What is next",
+        paragraphs: [
+          "City Hotel and Resort are the first two templates I am adding here. The others are built for different kinds of hotels, and they are coming next.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "city-hotel-template",
+    hidden: true,
+    parent: "hotel-templates",
     color: "hotel",
     art: "sites",
     cardImage: { src: "/screens/tpl-city-cover.webp", alt: "City Hotel website template, the home page on desktop" },
@@ -360,24 +419,6 @@ export const projects = [
       ["1", "template for any city hotel"],
     ],
     sections: [
-      {
-        heading: "The problem",
-        paragraphs: [
-          "A hotel website needs many pages, and most hotels need the same ones: rooms, facilities, a restaurant, a gallery and a way to get in touch. Building all of that from zero for every hotel takes a lot of time and money.",
-        ],
-      },
-      {
-        heading: "The idea",
-        paragraphs: [
-          "I design each template once, as a complete website that works for any hotel. The team replaces the name, photos, rooms and text with the hotel's own, and the site is ready. Nobody has to design a new website for every client.",
-        ],
-      },
-      {
-        heading: "How we use it",
-        paragraphs: [
-          "Today the Apycue team picks the template and builds the site for each hotel client. We suggest a template by the type of hotel and what it needs, for example a city hotel. Later, hotels will also be able to make a site on their own with the same templates. For now we start with hotel clients we work with directly, so we can help them get it right.",
-        ],
-      },
       {
         heading: "What I focused on",
         decisions: [
@@ -474,6 +515,8 @@ export const projects = [
   },
   {
     slug: "resort-template",
+    hidden: true,
+    parent: "hotel-templates",
     color: "resort",
     art: "sites",
     cardImage: { src: "/screens/tpl-resort-cover.webp", alt: "Resort website template, the home page on desktop, tablet and mobile" },
@@ -502,12 +545,6 @@ export const projects = [
         heading: "Who it is for",
         paragraphs: [
           "Resorts, lake stays, beach hotels and hill retreats. For these hotels the surroundings matter as much as the rooms, so the template gives photos a lot of space and puts experiences and local attractions up front.",
-        ],
-      },
-      {
-        heading: "How we use it",
-        paragraphs: [
-          "Today the Apycue team picks the template and builds the site for each hotel client. We suggest a template by the type of hotel and what it needs, and for a resort this is a good fit. The team replaces the name, photos, rooms and text, and the website is ready. Later, hotels will also be able to do this on their own.",
         ],
       },
       {

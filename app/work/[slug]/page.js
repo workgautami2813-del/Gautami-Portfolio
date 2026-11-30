@@ -21,12 +21,17 @@ export default async function CaseStudy({ params }) {
   const index = projects.findIndex((p) => p.slug === slug);
   if (index === -1) notFound();
   const p = projects[index];
-  const prev = projects[index - 1];
-  const next = projects[index + 1];
+  const parent = p.parent ? projects.find((x) => x.slug === p.parent) : null;
+  const list = parent ? projects.filter((x) => x.parent === p.parent) : projects.filter((x) => !x.hidden);
+  const at = list.findIndex((x) => x.slug === slug);
+  const prev = list[at - 1];
+  const next = list[at + 1];
+  const backHref = parent ? `/work/${parent.slug}/` : "/#work";
+  const backText = parent ? `← ${parent.cardTitle}` : "← All work";
 
   return (
     <main className="wrap case">
-      <Link className="back" href="/#work">← All work</Link>
+      <Link className="back" href={backHref}>{backText}</Link>
 
       <div className={`cover c-${p.color}`}>
         <div className="chips">{p.chips.map((c) => <span className="chip" key={c}>{c}</span>)}</div>
@@ -47,7 +52,26 @@ export default async function CaseStudy({ params }) {
       </div>
 
       {p.sections.map((s, i) =>
-        s.gallery ? (
+        s.templates ? (
+          <div className="work sub" key={i}>
+            {s.templates.map((slug2) => {
+              const t = projects.find((x) => x.slug === slug2);
+              return (
+                <Link key={t.slug} className={`card c-${t.color}`} href={`/work/${t.slug}/`}>
+                  <div className="meta">
+                    <div className="chips"><span className="chip">{t.tags}</span></div>
+                    <h3>{t.cardTitle}</h3>
+                    <p>{t.cardText}</p>
+                    <span className="go">See all pages →</span>
+                  </div>
+                  <div className="art art-shot">
+                    <img src={`${base}${t.cardImage.src}`} alt={t.cardImage.alt} width="1280" height="720" />
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        ) : s.gallery ? (
           <div className="gallery" key={i}>
             {s.gallery.map((g) => (
               <figure className="screen" key={g.src}>
@@ -81,12 +105,12 @@ export default async function CaseStudy({ params }) {
         {prev ? (
           <Link href={`/work/${prev.slug}/`}><span>Previous</span>← {prev.cardTitle}</Link>
         ) : (
-          <Link href="/#work"><span>Back</span>← All work</Link>
+          <Link href={backHref}><span>Back</span>{backText}</Link>
         )}
         {next ? (
           <Link href={`/work/${next.slug}/`} style={{ textAlign: "right" }}><span>Next case study</span>{next.cardTitle} →</Link>
         ) : (
-          <Link href="/#work" style={{ textAlign: "right" }}><span>Back to</span>All work →</Link>
+          <Link href={backHref} style={{ textAlign: "right" }}><span>Back to</span>{parent ? parent.cardTitle : "All work"} →</Link>
         )}
       </div>
     </main>
