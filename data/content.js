@@ -345,18 +345,18 @@ export const projects = [
     cardText:
       "Ready-made websites for hotels. We add the hotel's own content, and the site is ready.",
     chips: ["Apycue", "Website templates"],
-    title: "Hotel website templates, starting with City Hotel",
+    title: "Hotel website templates: City Hotel and Resort",
     intro:
-      "Every hotel needs a website, but building one from zero takes a lot of time. I design ready-made templates that live inside Apycue. The team picks one that fits the hotel, replaces the content, and the website is ready. City Hotel is the first template I show here.",
+      "Every hotel needs a website, but building one from zero takes a lot of time. I design ready-made templates that live inside Apycue. The team picks one that fits the hotel, replaces the content, and the website is ready. I show two of them here: City Hotel and Resort.",
     facts: [
       ["Role", "Only product designer"],
-      ["Template", "City Hotel"],
-      ["Pages", "11, on desktop, tablet and mobile"],
+      ["Templates shown", "City Hotel and Resort"],
+      ["Pages", "11 and 10, on desktop, tablet and mobile"],
       ["Used in", "Apycue's website builder"],
     ],
     impact: [
       ["6+", "templates designed and built"],
-      ["11", "pages in the City Hotel template"],
+      ["21", "pages in the two templates shown here"],
       ["3", "screen sizes for every page"],
     ],
     sections: [
@@ -375,7 +375,7 @@ export const projects = [
       {
         heading: "How we use it",
         paragraphs: [
-          "Today the Apycue team picks the template and builds the site for each hotel client. We suggest a template by the type of hotel and what it needs, for example a city hotel. Later, hotels will also be able to make a site on their own with the same templates. For now we start with hotel clients we work with directly, so we can help them get it right.",
+          "Today the Apycue team picks the template and builds the site for each hotel client. We suggest a template by the type of hotel and what it needs, for example a city hotel or a resort. Later, hotels will also be able to make a site on their own with the same templates. For now we start with hotel clients we work with directly, so we can help them get it right.",
         ],
       },
       {
@@ -465,9 +465,79 @@ export const projects = [
         ],
       },
       {
+        heading: "Resort",
+        paragraphs: [
+          "The Resort template is made for a hotel in a quiet, natural place, like a lake, a beach or the hills. It uses big photos and a calm green look, so guests can see the place before they arrive. Below are all 10 pages, shown on desktop, tablet and mobile from left to right.",
+        ],
+      },
+      {
+        gallery: [
+          {
+            src: "/screens/tpl-resort-home.webp",
+            title: "Home",
+            caption: "A big photo of the resort comes first. Then why to book direct, rooms and suites, what the stay includes, a gallery, reviews, questions and a map.",
+            alt: "The Resort home page on desktop, tablet and mobile",
+          },
+          {
+            src: "/screens/tpl-resort-rooms.webp",
+            title: "Rooms",
+            caption: "Every room type in a clean list. Each one has a photo, its amenities, the price and a Book Now button.",
+            alt: "The Resort rooms page on desktop, tablet and mobile",
+          },
+          {
+            src: "/screens/tpl-resort-room-details.webp",
+            title: "Room details",
+            caption: "Photos of one room, what it offers, the price per night and a full description.",
+            alt: "The Resort room details page on desktop, tablet and mobile",
+          },
+          {
+            src: "/screens/tpl-resort-facilities.webp",
+            title: "Facilities",
+            caption: "What the resort offers, such as the pool and the spa, shown with photos.",
+            alt: "The Resort facilities page on desktop, tablet and mobile",
+          },
+          {
+            src: "/screens/tpl-resort-dining.webp",
+            title: "Dining",
+            caption: "The resort's restaurant, with a photo and a short story about the food.",
+            alt: "The Resort dining page on desktop, tablet and mobile",
+          },
+          {
+            src: "/screens/tpl-resort-contact.webp",
+            title: "Contact",
+            caption: "A simple form and the resort's contact details, with a map to help guests find it.",
+            alt: "The Resort contact page on desktop, tablet and mobile",
+          },
+          {
+            src: "/screens/tpl-resort-attractions.webp",
+            title: "Local attractions",
+            caption: "Places to visit near the resort, with the distance to each one.",
+            alt: "The Resort local attractions page on desktop, tablet and mobile",
+          },
+          {
+            src: "/screens/tpl-resort-experiences.webp",
+            title: "Experiences",
+            caption: "Things guests can do during the stay, from a quiet boat ride to a local walk.",
+            alt: "The Resort experiences page on desktop, tablet and mobile",
+          },
+          {
+            src: "/screens/tpl-resort-blog.webp",
+            title: "Blog",
+            caption: "Stories from the resort: a featured story and a list of the latest posts.",
+            alt: "The Resort blog page on desktop, tablet and mobile",
+          },
+          {
+            src: "/screens/tpl-resort-gallery.webp",
+            title: "Gallery",
+            caption: "Photos of the resort in groups, so guests can see the place before they come.",
+            alt: "The Resort gallery page on desktop, tablet and mobile",
+          },
+        ],
+      },
+      {
         heading: "What is next",
         paragraphs: [
-          "City Hotel is the first of the templates I am adding here. The others are built for different kinds of hotels, and they are coming next.",
+          "City Hotel and Resort are the first two templates I am adding here. The others are built for different kinds of hotels, and they are coming next.",
         ],
       },
       {
