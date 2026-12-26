@@ -16,18 +16,19 @@ const LINES = [
 ];
 
 // scatter: [left %, top %] while listening. tilt in degrees.
-// keep notes also have: side, row, the answer on screen, and the point on the screenshot [x %, y %].
+// keep notes also have: side, row, the answer on screen, the part of the screenshot to outline
+// [x, y, width, height] and an empty spot beside it for its number (screenshot units, 2576 x 1449).
 const NOTES = [
-  { who: "Front desk", text: "Who needs me right now?", at: [1, 8], tilt: -3, side: 0, row: 0, big: "Needs you", small: "sits at the top of the list", to: [10.7, 21.9] },
+  { who: "Front desk", text: "Who needs me right now?", at: [1, 8], tilt: -3, side: 0, row: 2, big: "Needs you", small: "sits at the top of the list", box: [120, 300, 175, 36], chip: [326, 318] },
   { who: "Founders", text: "Show every step the AI takes.", at: [27, 0], tilt: 3 },
-  { who: "Sales", text: "Which guests are most likely to book?", at: [53, 7], tilt: -2, side: 0, row: 1, big: "Hot leads", small: "one tab shows them", to: [22.2, 11.7] },
+  { who: "Sales", text: "Which guests are most likely to book?", at: [53, 7], tilt: -2, side: 0, row: 0, big: "Hot leads", small: "one tab shows them", box: [510, 147, 125, 45], chip: [657, 170] },
   { who: "Marketing", text: "Add a chart to the Inbox.", at: [76, 3], tilt: 2 },
-  { who: "Hotel team", text: "Messages come from WhatsApp, the website and calls.", at: [6, 39], tilt: 2, side: 0, row: 2, big: "3 → 1", small: "channels in one list", to: [10, 16.8] },
-  { who: "Front desk", text: "Let me step in when a real person is needed.", at: [33, 30], tilt: -2, side: 1, row: 0, big: "1 click", small: "Take over pauses the agent", to: [75.3, 11.7] },
+  { who: "Hotel team", text: "Messages come from WhatsApp, the website and calls.", at: [6, 39], tilt: 2, side: 0, row: 1, big: "3 → 1", small: "channels in one list", box: [139, 222, 236, 45], chip: [412, 244] },
+  { who: "Front desk", text: "Let me step in when a real person is needed.", at: [33, 30], tilt: -2, side: 1, row: 0, big: "1 click", small: "Take over pauses the agent", box: [1857, 140, 168, 59], chip: [2048, 170] },
   { who: "Developers", text: "Send a popup for every new message.", at: [61, 37], tilt: 4 },
-  { who: "Hotel team", text: "Is the agent replying, or are we?", at: [75, 58], tilt: -3, side: 1, row: 1, big: "Always shown", small: "on every chat and message", to: [41, 10.7] },
+  { who: "Hotel team", text: "Is the agent replying, or are we?", at: [75, 58], tilt: -3, side: 1, row: 1, big: "Always shown", small: "on every chat and message", box: [966, 140, 192, 30], chip: [1190, 155] },
   { who: "Hotel owner", text: "Let the agent offer any discount.", at: [2, 72], tilt: -2 },
-  { who: "Hotel team", text: "Don't make us read the whole chat.", at: [28, 63], tilt: 3, side: 1, row: 2, big: "Summary", small: "beside every chat", to: [84.5, 31.5] },
+  { who: "Hotel team", text: "Don't make us read the whole chat.", at: [28, 63], tilt: 3, side: 1, row: 2, big: "Summary", small: "beside every chat", box: [2098, 440, 138, 34], chip: [2266, 457] },
   { who: "Sales", text: "Add more filters. All of them.", at: [53, 75], tilt: -3 },
   { who: "Founders", text: "Make staff approve every reply.", at: [72, 84], tilt: 2 },
 ];
@@ -153,7 +154,7 @@ export default function ProcessFlow() {
                       className={`${struck && !keep ? "struck" : ""} ${dropped && !keep ? "fall" : ""}`}
                       style={{ width: noteW, translate: `${at.x}px ${at.y}px`, rotate: `${at.tilt}deg`, opacity: visible ? (step === 2 ? 0.25 : 1) : 0, transitionDelay: `${sorted && keep ? n.row * 70 : 0}ms` }}
                     >
-                      <small>{n.who}</small>
+                      <small>{measuring && keep && !narrow && <em>{n.side * 3 + n.row + 1}</em>}{n.who}</small>
                       {!(narrow && measuring) && n.text}
                       {measuring && keep && <span className="answer pop" style={{ "--d": `${n.row * 160}ms` }}><b>{n.big}</b>{n.small}</span>}
                     </li>
@@ -164,15 +165,22 @@ export default function ProcessFlow() {
               {measuring && !narrow && (
                 <svg className="wires" width={w} height={h} aria-hidden="true">
                   {NOTES.filter((n) => n.side !== undefined).map((n, i) => {
+                    // The dotted line stops at the window edge, so it never covers the screen.
+                    const scale = winW / 2576;
+                    const [bx, by, bw, bh] = n.box;
                     const from = place(n);
                     const x1 = n.side ? from.x : from.x + noteW;
                     const y1 = from.y + 30;
-                    const x2 = winX + (winW * n.to[0]) / 100;
-                    const y2 = winY + BAR + ((winH - BAR) * n.to[1]) / 100;
+                    const x2 = n.side ? winX + winW : winX;
+                    // Two targets on the right share a height, so the second end sits a little lower.
+                    const y2 = winY + BAR + (by + bh / 2) * scale + (n.side && n.row === 1 ? 26 : 0);
                     return (
                       <g key={n.text} className="pop" style={{ "--d": `${500 + i * 130}ms` }}>
                         <line x1={x1} y1={y1} x2={x2} y2={y2} />
                         <circle cx={x2} cy={y2} r="5" />
+                        <rect x={winX + bx * scale} y={winY + BAR + by * scale} width={bw * scale} height={bh * scale} rx="4" />
+                        <circle cx={winX + n.chip[0] * scale} cy={winY + BAR + n.chip[1] * scale} r="8" />
+                        <text x={winX + n.chip[0] * scale} y={winY + BAR + n.chip[1] * scale}>{n.side * 3 + n.row + 1}</text>
                       </g>
                     );
                   })}

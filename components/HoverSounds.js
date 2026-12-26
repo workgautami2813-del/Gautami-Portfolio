@@ -11,7 +11,7 @@ const SOUNDS = {
 };
 
 const TARGETS = [
-  ["pop", ".sc, .j-card, .earlier, .proof > div, .impact > div, .card, .screen a, .contact"],
+  ["pop", ".sc, .j-card, .earlier, .proof > div, .impact > div, .card, .screen a"],
   ["note", ".notes li, .row, .lists li, .j-stages li, .facts > div"],
   ["tick", "a, button"],
 ];

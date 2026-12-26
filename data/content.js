@@ -5,6 +5,7 @@ export const profile = {
   title: "Senior Product Designer",
   location: "Surat, India",
   email: "work.gautami2813@gmail.com",
+  phone: "+91 74879 67832",
   linkedin: "https://www.linkedin.com/in/gautamikharwar/",
   moreWork: "https://bento.me/gautamiuiux",
   availability: "Open to Senior Product Designer roles · remote, hybrid or on-site",

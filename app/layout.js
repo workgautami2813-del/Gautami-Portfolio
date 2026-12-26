@@ -25,13 +25,7 @@ export default function RootLayout({ children }) {
         <Reveal />
         <HoverSounds />
         {children}
-        <div className="wrap">
-          <Contact />
-          <footer className="foot">
-            <span>© 2026 {profile.name}</span>
-            <span>{profile.location}</span>
-          </footer>
-        </div>
+        <Contact />
       </body>
     </html>
   );
