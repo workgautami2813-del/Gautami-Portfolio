@@ -1,12 +1,14 @@
-import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
+import { Inter_Tight, Geist_Mono } from "next/font/google";
 import Header from "../components/Header";
 import Contact from "../components/Contact";
+import Reveal from "../components/Reveal";
+import HoverSounds from "../components/HoverSounds";
 import { profile } from "../data/content";
 import "./globals.css";
 
-const display = Bricolage_Grotesque({ subsets: ["latin"], weight: ["500", "700", "800"], variable: "--font-display" });
-const body = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-body" });
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["500"], variable: "--font-mono" });
+// Inter Tight stands in for GT Standard, which needs a paid licence.
+const sans = Inter_Tight({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-sans" });
+const mono = Geist_Mono({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-mono" });
 
 export const metadata = {
   title: { default: profile.name, template: `%s · ${profile.name}` },
@@ -17,9 +19,11 @@ export const viewport = { width: "device-width", initialScale: 1, viewportFit: "
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${sans.variable} ${mono.variable}`}>
       <body>
         <Header />
+        <Reveal />
+        <HoverSounds />
         {children}
         <div className="wrap">
           <Contact />

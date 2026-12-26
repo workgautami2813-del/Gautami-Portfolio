@@ -1,0 +1,193 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
+const STEPS = ["Listen", "Think", "Design", "Ship", "Measure"];
+const STARTS = [0, 0.2, 0.4, 0.63, 0.82];
+const JUMPS = [0.18, 0.36, 0.52, 0.78, 0.97];
+const LINES = [
+  "Requests from the front desk to the founders. Only some of them help a guest book.",
+  "Cut the noise. Keep what helps the staff act fast and trust the agent.",
+  "One Inbox that answers all six, from layout to final screens.",
+  "Notes for developers, build checked, released.",
+  "Every need comes back as something on the screen.",
+];
+
+// scatter: [left %, top %] while listening. tilt in degrees.
+// keep notes also have: side, row, the answer on screen, and the point on the screenshot [x %, y %].
+const NOTES = [
+  { who: "Front desk", text: "Who needs me right now?", at: [1, 8], tilt: -3, side: 0, row: 0, big: "Needs you", small: "sits at the top of the list", to: [10.7, 21.9] },
+  { who: "Founders", text: "Show every step the AI takes.", at: [27, 0], tilt: 3 },
+  { who: "Sales", text: "Which guests are most likely to book?", at: [53, 7], tilt: -2, side: 0, row: 1, big: "Hot leads", small: "one tab shows them", to: [22.2, 11.7] },
+  { who: "Marketing", text: "Add a chart to the Inbox.", at: [76, 3], tilt: 2 },
+  { who: "Hotel team", text: "Messages come from WhatsApp, the website and calls.", at: [6, 39], tilt: 2, side: 0, row: 2, big: "3 → 1", small: "channels in one list", to: [10, 16.8] },
+  { who: "Front desk", text: "Let me step in when a real person is needed.", at: [33, 30], tilt: -2, side: 1, row: 0, big: "1 click", small: "Take over pauses the agent", to: [75.3, 11.7] },
+  { who: "Developers", text: "Send a popup for every new message.", at: [61, 37], tilt: 4 },
+  { who: "Hotel team", text: "Is the agent replying, or are we?", at: [75, 58], tilt: -3, side: 1, row: 1, big: "Always shown", small: "on every chat and message", to: [41, 10.7] },
+  { who: "Hotel owner", text: "Let the agent offer any discount.", at: [2, 72], tilt: -2 },
+  { who: "Hotel team", text: "Don't make us read the whole chat.", at: [28, 63], tilt: 3, side: 1, row: 2, big: "Summary", small: "beside every chat", to: [84.5, 31.5] },
+  { who: "Sales", text: "Add more filters. All of them.", at: [53, 75], tilt: -3 },
+  { who: "Founders", text: "Make staff approve every reply.", at: [72, 84], tilt: 2 },
+];
+
+const SCREENS = [
+  { tab: "Agent answers", src: "/screens/Inbox%20v3A%20%E2%80%93%20Monochrome.png", alt: "Apycue Inbox with the AI agent answering a guest's room question" },
+  { tab: "Team takes over", src: "/screens/inbox-team.webp", alt: "Apycue Inbox after a staff member took over the conversation" },
+  { tab: "Hot leads", src: "/screens/Inbox%20v3A%20%E2%80%93%20Hot%20leads.png", alt: "Apycue Inbox filtered to the guests most likely to book" },
+];
+
+const CHECKS = [["Design review", "me"], ["Developer notes", "written"], ["Built screens", "match the design"], ["UX and flow issues", "flagged"]];
+
+const BAR = 44;
+
+export default function ProcessFlow() {
+  const ref = useRef(null);
+  const canvas = useRef(null);
+  const [p, setP] = useState(0);
+  const [seen, setSeen] = useState(false);
+  const [size, setSize] = useState({ w: 0, h: 0 });
+
+  useEffect(() => {
+    const onScroll = () => {
+      const box = ref.current.getBoundingClientRect();
+      if (box.top < window.innerHeight * 0.6) setSeen(true);
+      const at = Math.min(1, Math.max(0, -box.top / (box.height - window.innerHeight)));
+      setP(Math.round(at * 250) / 250);
+    };
+    const measure = () => setSize({ w: canvas.current.clientWidth, h: canvas.current.clientHeight });
+    const ro = new ResizeObserver(measure);
+    ro.observe(canvas.current);
+    measure();
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  function go(i) {
+    const el = ref.current;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: top + (el.offsetHeight - window.innerHeight) * JUMPS[i] });
+  }
+
+  const step = STARTS.reduce((s, from, i) => (p >= from ? i : s), 0);
+  const struck = p >= 0.22;
+  const dropped = p >= 0.28;
+  const sorted = p >= 0.33;
+  const wire = p < 0.47;
+  const screen = step === 2 && !wire ? Math.min(2, Math.floor((p - 0.47) / (0.16 / 3))) : 0;
+  const shipping = step === 3 && p >= 0.68;
+  const measuring = step === 4;
+  const shown = !seen ? 0 : Math.min(NOTES.length, 3 + Math.floor(p / 0.015));
+
+  // Layout in pixels, so the notes and the dashed lines always meet.
+  const { w, h } = size;
+  const narrow = w < 720;
+  const winW = narrow ? w : Math.min(w * 0.64, ((h - BAR) * 16) / 9);
+  const winH = (winW * 9) / 16 + BAR;
+  const winX = (w - winW) / 2;
+  const winY = narrow ? 0 : (h - winH) / 2;
+  const noteW = narrow ? (w - 8) / 2 : Math.min(215, winX - 12);
+
+  const place = (n, i) => {
+    if (!sorted || n.side === undefined) {
+      if (narrow) return { x: (i % 2) * (noteW + 8), y: Math.floor(i / 2) * (h / 6), tilt: n.tilt / 2 };
+      return { x: (n.at[0] / 100) * w, y: (n.at[1] / 100) * h, tilt: n.tilt };
+    }
+    if (narrow) return { x: n.side * (noteW + 8), y: winH + 8 + n.row * ((h - winH - 8) / 3), tilt: 0 };
+    return { x: n.side ? w - noteW : 0, y: Math.max(0, h / 2 - 255) + n.row * Math.min(175, h / 3), tilt: n.tilt / 2 };
+  };
+
+  const badge = step === 0 ? `${shown} new requests` : step === 1 ? (sorted ? "6 that matter" : `${NOTES.length} requests`) : step === 2 ? (wire ? "Wireframe" : SCREENS[screen].tab) : step === 3 ? (p >= 0.74 ? "0 open · shipped ✓" : "6 that matter") : "10+ hotels in year one";
+
+  return (
+    <section className="flowx" id="process" ref={ref} aria-labelledby="process-title">
+      <div className="flowx-stage">
+        <h2 id="process-title">One designer, <span>one job:</span> an inbox hotel staff can trust.</h2>
+        <ol className="flowx-steps">
+          {STEPS.map((name, i) => (
+            <li key={name} className={i <= step ? "passed" : ""}>
+              <button type="button" className={i === step ? "on" : i < step ? "done" : ""} aria-current={i === step ? "step" : undefined} onClick={() => go(i)}>{name}</button>
+            </li>
+          ))}
+        </ol>
+
+        <div className="flowx-canvas" ref={canvas}>
+          {w > 0 && (
+            <>
+              <div className="flowx-win" style={{ left: winX, top: winY, width: winW, height: winH }}>
+                <div className="flowx-bar"><i /><i /><i /><span>Apycue · Inbox · sample requests</span><b>{badge}</b></div>
+                <div className={`flowx-screen ${step < 2 ? "ghost" : wire && step === 2 ? "wire" : ""}`}>
+                  {SCREENS.map((s, i) => (
+                    <img key={s.src} src={`${base}${s.src}`} alt={s.alt} className={i === screen ? "on" : ""} aria-hidden={i !== screen} />
+                  ))}
+                  <div className="flowx-grid" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <i key={i} />)}</div>
+                </div>
+              </div>
+
+              <div className={`tally ${step === 1 && sorted ? "on" : ""}`} style={{ top: winY + winH / 2 }} aria-hidden={!(step === 1 && sorted)}>
+                <b>6 <span>/ {NOTES.length}</span></b>requests that matter
+              </div>
+
+              <ul className="notes">
+                {NOTES.map((n, i) => {
+                  const keep = n.side !== undefined;
+                  const at = place(n, i);
+                  const visible = i < shown && !(dropped && !keep) && step !== 3 && !(narrow && step === 2);
+                  return (
+                    <li
+                      key={n.text}
+                      className={`${struck && !keep ? "struck" : ""} ${dropped && !keep ? "fall" : ""}`}
+                      style={{ width: noteW, translate: `${at.x}px ${at.y}px`, rotate: `${at.tilt}deg`, opacity: visible ? (step === 2 ? 0.25 : 1) : 0, transitionDelay: `${sorted && keep ? n.row * 70 : 0}ms` }}
+                    >
+                      <small>{n.who}</small>
+                      {!(narrow && measuring) && n.text}
+                      {measuring && keep && <span className="answer pop" style={{ "--d": `${n.row * 160}ms` }}><b>{n.big}</b>{n.small}</span>}
+                    </li>
+                  );
+                })}
+              </ul>
+
+              {measuring && !narrow && (
+                <svg className="wires" width={w} height={h} aria-hidden="true">
+                  {NOTES.filter((n) => n.side !== undefined).map((n, i) => {
+                    const from = place(n);
+                    const x1 = n.side ? from.x : from.x + noteW;
+                    const y1 = from.y + 30;
+                    const x2 = winX + (winW * n.to[0]) / 100;
+                    const y2 = winY + BAR + ((winH - BAR) * n.to[1]) / 100;
+                    return (
+                      <g key={n.text} className="pop" style={{ "--d": `${500 + i * 130}ms` }}>
+                        <line x1={x1} y1={y1} x2={x2} y2={y2} />
+                        <circle cx={x2} cy={y2} r="5" />
+                      </g>
+                    );
+                  })}
+                </svg>
+              )}
+
+              {shipping && (
+                <div className="ship pop" style={{ top: winY + BAR + 16 }}>
+                  <small>Apycue · Inbox</small>
+                  <h3>Group chats, take over, hot leads</h3>
+                  <ul>
+                    {CHECKS.map(([name, state], i) => (
+                      <li key={name} className="pop" style={{ "--d": `${200 + i * 220}ms` }}><b>✓</b>{name}<span>{state}</span></li>
+                    ))}
+                  </ul>
+                  <p className="pop" style={{ "--d": "1150ms" }}>Released ✓</p>
+                </div>
+              )}
+            </>
+          )}
+        </div>
+        <p className="flowx-caption" aria-live="polite"><strong>{STEPS[step]}.</strong> {LINES[step]}</p>
+      </div>
+    </section>
+  );
+}

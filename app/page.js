@@ -1,8 +1,8 @@
 import Link from "next/link";
-import CardArt from "../components/CardArt";
+import WorkStack from "../components/WorkStack";
+import ProcessFlow from "../components/ProcessFlow";
+import Journey from "../components/Journey";
 import { profile, highlights, projects, experience, skills } from "../data/content";
-
-const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 export default function Home() {
   return (
@@ -26,30 +26,15 @@ export default function Home() {
         </div>
       </section>
 
+      <ProcessFlow />
+      <Journey />
+
       <section className="block" id="work" aria-labelledby="work-title">
         <div className="head">
           <h2 id="work-title">Selected work</h2>
           <p>Four projects that show how I think: the problem, the decisions, and what changed.</p>
         </div>
-        <div className="work">
-          {projects.filter((p) => !p.hidden).map((p) => (
-            <Link key={p.slug} className={`card c-${p.color}${p.wide ? " wide" : ""}`} href={`/work/${p.slug}/`}>
-              <div className="meta">
-                <div className="chips"><span className="chip">{p.period}</span><span className="chip">{p.tags}</span></div>
-                <h3>{p.cardTitle}</h3>
-                <p>{p.cardText}</p>
-                <span className="go">Read case study →</span>
-              </div>
-              {p.cardImage ? (
-                <div className="art art-shot">
-                  <img src={`${base}${p.cardImage.src}`} alt={p.cardImage.alt} width="1280" height="720" />
-                </div>
-              ) : (
-                <div className="art" aria-hidden="true"><CardArt type={p.art} /></div>
-              )}
-            </Link>
-          ))}
-        </div>
+        <WorkStack projects={projects.filter((p) => !p.hidden)} />
         <div className="earlier">
           <div className="ico" aria-hidden="true">2D</div>
           <div>
