@@ -692,7 +692,12 @@ export const experience = [
 ];
 
 export const skills = {
-  "What I do": ["Product design", "Information architecture", "User flows", "Design systems", "Prototyping", "Usability testing", "Design handoff"],
-  Tools: ["Figma", "Figma MCP", "Claude Code", "Adobe XD", "Sketch", "Photoshop", "Illustrator", "After Effects"],
+  "What I do": [
+    ["Research and strategy", ["Product discovery", "User research", "Personas and journey mapping", "Usability testing"]],
+    ["Experience design", ["Information architecture", "User flows", "Wireframes and prototypes", "Interaction design"]],
+    ["Visual design and systems", ["UI and visual design", "Design systems", "Responsive web and mobile", "Accessibility"]],
+    ["Delivery and leadership", ["Developer handoff and design QA", "Stakeholder management", "Mentoring designers", "AI-assisted design"]],
+  ],
+  Tools: ["Figma", "FigJam", "Figma MCP", "Claude", "Claude Code", "Hotjar"],
   Education: ["B.E. Computer Engineering, Gujarat Technological University", "Google UX Design Foundations"],
 };

@@ -42,8 +42,8 @@ h1,h2,h3{font-family:var(--f-display);font-weight:700;text-wrap:balance;margin:0
 /* Hero */
 .hero{padding-block:72px 40px}
 .hello{font:600 18px/1.2 var(--f-body);color:var(--muted);margin:0 0 18px}
-.hero h1{font-size:clamp(40px,7.3vw,90px);line-height:.95;letter-spacing:-.04em;max-width:16ch}
-.hero h1 em{font-style:normal;color:var(--accent)}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1;letter-spacing:-.04em;max-width:22ch}
+.hero h1 em{font-style:normal;color:var(--accent);white-space:nowrap}
 .lede{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:60ch;margin:22px 0 0}
 .avail{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:9px 16px 9px 12px;border:var(--bw) solid var(--ink);border-radius:999px;font:600 13px/1.2 var(--f-mono);text-transform:uppercase}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent);animation:pulse 2.4s infinite}
@@ -409,3 +409,134 @@ section.block{padding-block:72px 8px}
 .sound.on i:nth-child(2){animation-delay:.3s}.sound.on i:nth-child(3){animation-delay:.6s}
 @keyframes eq{to{height:10px}}
 @media (hover:hover){.sound{display:inline-flex}}
+
+/* About me: text with a photo card that flips to a pixel portrait */
+.me{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:clamp(32px,7vw,96px);align-items:start}
+.me p{color:var(--muted);margin:0 0 18px;line-height:1.55;max-width:62ch}
+.me .me-lead{color:var(--ink);font-size:1.2em;line-height:1.4}
+.me .me-quote{color:var(--ink);border-left:3px solid var(--accent);padding-left:16px}
+.polaroid{margin:0;perspective:1000px;position:sticky;top:112px;rotate:2deg;outline:none;transition:rotate .35s cubic-bezier(.3,1.4,.5,1),translate .35s cubic-bezier(.3,1.4,.5,1)}
+.polaroid:hover{rotate:-1.5deg;translate:0 -3px}
+.pol-in{position:relative;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.34,1.3,.5,1)}
+.polaroid:hover .pol-in,.polaroid:focus-visible .pol-in{transform:rotateY(180deg)}
+@media (hover:none){.polaroid:focus .pol-in{transform:rotateY(180deg)}}
+.pol-face{border-radius:var(--r-card);padding:12px 12px 16px;background:#fff;border:1px solid var(--surface);box-shadow:6px 10px 0 rgba(0,0,0,.1);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pol-back{position:absolute;inset:0;transform:rotateY(180deg);display:flex;flex-direction:column}
+.pol-img{border-radius:calc(var(--r-card) - 10px);aspect-ratio:4/5;background:var(--surface);overflow:hidden}
+.pol-img img{display:block;width:100%;height:100%;object-fit:cover}
+.pol-back .pol-img{flex:1;aspect-ratio:auto;display:grid;place-items:center;background:var(--surface)}
+.pol-px svg{width:78%;height:auto}
+.pol-blink{opacity:0;animation:blink 4s steps(1) 1.5s infinite}
+@keyframes blink{0%,4%{opacity:1}5%,100%{opacity:0}}
+.polaroid figcaption,.me .pol-face p{margin:12px 10px 0;font:400 12px/1.4 var(--f-mono);color:var(--muted)}
+.polaroid:focus-visible .pol-face{outline:2px solid var(--accent);outline-offset:3px}
+@media (max-width:760px){.me{grid-template-columns:1fr}.polaroid{position:relative;top:0;order:-1;max-width:260px;justify-self:center}}
+@media (prefers-reduced-motion:reduce){.pol-in{transition:none}.pol-blink{animation:none}}
+
+/* What I do, tools, education: a small set of cards */
+.kit{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:56px}
+.kit-card{border-radius:var(--r-card);padding:clamp(22px,3vw,32px);background:var(--surface)}
+.kit h3{margin:0 0 20px;font:600 11px/1.4 var(--f-mono);text-transform:uppercase;letter-spacing:.04em;opacity:.6}
+.kit ol,.kit ul{list-style:none;margin:0;padding:0}
+.kit-tools{grid-column:1/-1}
+.kit-tools ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.kit-tools li{display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 6px;text-align:center;font-size:14px;line-height:1.2;background:var(--bg);border-radius:20px;border:var(--bw) solid transparent;transition:translate .3s var(--ease),border-color .3s,color .3s}
+.kit-tools li b{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--ink);color:var(--bg);font:700 18px/1 var(--f-display);transition:background .3s}
+.kit-tools li:hover{translate:0 -4px}
+.kit-tools li:hover{border-color:var(--tool);color:var(--tool)}
+.kit-tools li:hover b{background:var(--tool);color:#fff}
+.kit-edu{grid-column:span 6}
+.kit-edu p{margin:0 0 8px;font:700 clamp(22px,2.4vw,30px)/1.1 var(--f-display);letter-spacing:-.03em}
+.kit-edu span{font-size:14px;opacity:.7}
+.kit-edu:last-child{background:var(--accent);color:#fff}
+.kit-edu:last-child h3,.kit-edu:last-child span{opacity:.85}
+@media (max-width:900px){.kit-edu{grid-column:1/-1}}
+@media (max-width:640px){.kit-tools ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Time-of-day greeting above the headline */
+.hero .hello{display:flex;align-items:center;gap:12px;font:400 15px/1.4 var(--f-mono);color:var(--muted)}
+.hello svg{flex:none;fill:var(--ink)}
+.hello b{font-weight:600;color:var(--accent)}
+.hello-steam{fill:var(--muted);animation:steam 1.8s ease-in-out infinite}
+@keyframes steam{0%,100%{opacity:.3;transform:translateY(1px)}50%{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.hello-steam{animation:none}}
+
+/* Hero actions: one clear button, one quiet link, then availability as plain status text */
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:32px}
+.hero-primary{display:inline-flex;align-items:center;gap:10px;padding:17px 28px;border-radius:999px;background:var(--ink);color:var(--bg);font:600 16px/1 var(--f-body);text-decoration:none;transition:background .3s}
+.hero-primary span{transition:translate .3s var(--ease)}
+.hero-primary:hover{background:var(--accent)}
+.hero-primary:hover span{translate:4px 0}
+.hero-link{color:var(--ink);font:600 16px/1 var(--f-body);text-underline-offset:6px;text-decoration-thickness:1px;padding-block:12px}
+.hero-link:hover{color:var(--accent)}
+.hero .hero-status{display:flex;align-items:center;gap:10px;margin:22px 0 0;font-size:14px;line-height:1.4;color:var(--muted)}
+.hero-status .dot{flex:none;margin:0}
+
+/* What I do, as a design board with sticky notes */
+.board{grid-column:1/-1;position:relative;overflow:hidden;background:radial-gradient(color-mix(in srgb,var(--ink) 14%,transparent) 1px,transparent 1.5px) 0 0/18px 18px,#fff;border:1px solid var(--surface)}
+.board header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:24px}
+.board header h3{margin:0}
+.board header p{margin:0;font-size:13px;color:var(--muted)}
+.board header button{margin-left:auto;font:600 13px/1 var(--f-body);padding:10px 18px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;transition:background .3s}
+.board header button:hover{background:var(--accent)}
+.board-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 18px}
+.board h4{display:inline-block;margin:0 0 18px;padding:7px 12px;border-radius:999px;border:var(--bw) dashed var(--muted);font:600 11px/1.3 var(--f-mono);text-transform:uppercase}
+.board ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.board li{--note:var(--surface);position:relative;min-height:74px;display:flex;align-items:center;padding:14px 16px;border-radius:16px;background:var(--note);font-size:15px;line-height:1.25;rotate:var(--tilt);box-shadow:0 6px 14px rgba(0,0,0,.08);user-select:none;transition:translate .5s var(--ease),rotate .5s var(--ease),scale .2s,box-shadow .2s}
+.board section:nth-child(1) li{--note:#ffd9c9}
+.board section:nth-child(3) li{--note:#fbeec1}
+.board section:nth-child(4) li{--note:var(--charcoal);color:var(--bg)}
+.board.tidy li{rotate:0deg}
+@media (hover:hover){.board li{cursor:grab}.board li:hover{scale:1.04;box-shadow:0 14px 28px rgba(0,0,0,.16)}.board li:active{cursor:grabbing;z-index:4;transition:scale .2s,box-shadow .2s}}
+.board li.moved{z-index:2}
+.board-cursor{position:absolute;left:44%;top:58px;pointer-events:none;display:flex;align-items:flex-start;animation:wander 9s ease-in-out infinite;z-index:5}
+.board-cursor svg{fill:var(--accent)}
+.board-cursor b{margin-top:12px;padding:5px 9px;border-radius:999px;background:var(--accent);color:#fff;font:600 11px/1 var(--f-body)}
+@keyframes wander{0%,100%{translate:0 0}30%{translate:180px 14px}65%{translate:-160px -6px}}
+@media (max-width:900px){.board-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.board-cols{gap:20px 10px}.board li{font-size:13px;padding:10px 12px}.board header p,.board-cursor{display:none}}
+@media (prefers-reduced-motion:reduce){.board-cursor{animation:none}}
+
+/* Experience as a rising staircase: lines and type, no cards */
+.steps{--rise:56px;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));align-items:stretch}
+.steps li{--d:calc(var(--i) * .35s);position:relative;margin-top:calc(var(--down) * var(--rise));padding:30px 18px 0 0}
+.steps li+li{padding-left:18px}
+.rise,.tread{position:absolute;left:0;top:0;background:var(--ink)}
+.rise{width:2px;height:calc(var(--rise) + 2px);transform-origin:bottom;transition:transform .15s linear var(--d)}
+.tread{right:0;height:2px;transform-origin:left;transition:transform .2s linear calc(var(--d) + .15s)}
+.steps li:first-child .rise{display:none}
+.steps li.on .tread{background:var(--accent)}
+.steps li::after{content:"";position:absolute;left:-6px;top:-6px;width:14px;height:14px;box-sizing:border-box;border-radius:50%;background:var(--bg);border:2px solid var(--ink);transition:background .3s,border-color .3s,scale .4s cubic-bezier(.3,2,.5,1) var(--d)}
+.steps li.on::after{background:var(--accent);border-color:var(--accent);scale:1.35;animation:step-pulse 2.2s ease-out infinite}
+.steps li:hover::after{background:var(--accent);border-color:var(--accent);scale:1.5;transition-delay:0s}
+@keyframes step-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+.steps li>:not(i){transition:opacity .5s ease calc(var(--d) + .2s),translate .6s var(--ease) calc(var(--d) + .2s),color .3s}
+.steps li>h3{transition-delay:calc(var(--d) + .28s)}
+.steps li>.step-role,.steps li>.step-when{transition-delay:calc(var(--d) + .34s)}
+.steps li>.step-text{transition-delay:calc(var(--d) + .42s)}
+.steps li.wait>:not(i){opacity:0;translate:0 22px}
+.steps li.wait .rise{transform:scaleY(0)}
+.steps li.wait .tread{transform:scaleX(0)}
+.steps li.wait::after{scale:0;animation:none}
+.steps p{margin:0}
+.step-year{font:700 clamp(30px,4vw,56px)/1 var(--f-display);letter-spacing:-.04em;color:color-mix(in srgb,var(--muted) 55%,var(--bg));transition:color .3s}
+.steps li:hover .step-year,.steps li.on .step-year{color:var(--accent)}
+.steps h3{margin:18px 0 6px;font:600 clamp(16px,1.6vw,20px)/1.15 var(--f-body);letter-spacing:-.02em}
+.step-role{font-weight:600;font-size:14px;line-height:1.3}
+.steps .step-when{margin-top:8px;font:500 11px/1.6 var(--f-mono);color:var(--muted)}
+.step-when em{display:block;width:max-content;margin-top:4px;font-style:normal;color:var(--accent);text-transform:uppercase}
+.steps .step-text{margin-top:12px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+/* Narrow screens: a single line down the side, newest first */
+@media (max-width:900px){
+  .steps{display:flex;flex-direction:column-reverse}
+  .steps li,.steps li+li{--d:0s;margin:0;padding:0 0 36px 28px}
+  .steps li .rise,.steps li:first-child .rise{display:block;height:100%;transform-origin:top;transition-duration:.5s}
+  .steps li.wait .rise{transform:scaleY(0)}
+  .tread{display:none}
+  .steps li::after{left:-6px;top:8px}
+  .steps li.on .rise{background:var(--accent)}
+  .step-year{font-size:32px}
+  .steps h3{margin-top:10px;font-size:19px}
+  .step-when em{display:inline;margin-left:10px}
+}
+@media (prefers-reduced-motion:reduce){.steps li.on::after{animation:none}}

@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 // Fades blocks up as they scroll into view. Content stays visible without JavaScript.
-const TARGETS = ".hero > *, .proof > div, .head, .earlier, .row, .about > div, .lists > div, .foot-links, .case > .cover, .facts > div, .impact > div, .prose, .screen, .next";
+const TARGETS = ".hero > *, .proof > div, .head, .earlier, .row, .me > div, .me > figure, .kit > article, .lists > div, .foot-links, .case > .cover, .facts > div, .impact > div, .prose, .screen, .next";
 
 export default function Reveal() {
   const path = usePathname();
