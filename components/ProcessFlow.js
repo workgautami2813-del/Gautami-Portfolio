@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Wireframe from "./Wireframe";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const STEPS = ["Listen", "Think", "Design", "Ship", "Measure"];
 const STARTS = [0, 0.2, 0.4, 0.63, 0.82];
-const JUMPS = [0.18, 0.36, 0.52, 0.78, 0.97];
+const JUMPS = [0.18, 0.36, 0.48, 0.78, 0.97];
 const LINES = [
   "Requests from the front desk to the founders. Only some of them help a guest book.",
   "Cut the noise. Keep what helps the staff act fast and trust the agent.",
@@ -79,8 +80,10 @@ export default function ProcessFlow() {
   const struck = p >= 0.22;
   const dropped = p >= 0.28;
   const sorted = p >= 0.33;
-  const wire = p < 0.47;
-  const screen = step === 2 && !wire ? Math.min(2, Math.floor((p - 0.47) / (0.16 / 3))) : 0;
+  // Design: the wipe turns the wireframe into the finished screen, then the other screens follow.
+  const wipe = step < 2 ? 0 : Math.min(1, Math.max(0, (p - 0.42) / 0.13));
+  const wire = wipe < 1;
+  const screen = step === 2 ? (p >= 0.6 ? 2 : p >= 0.565 ? 1 : 0) : 0;
   const shipping = step === 3 && p >= 0.68;
   const measuring = step === 4;
   const shown = !seen ? 0 : Math.min(NOTES.length, 3 + Math.floor(p / 0.015));
@@ -103,7 +106,7 @@ export default function ProcessFlow() {
     return { x: n.side ? w - noteW : 0, y: Math.max(0, h / 2 - 255) + n.row * Math.min(175, h / 3), tilt: n.tilt / 2 };
   };
 
-  const badge = step === 0 ? `${shown} new requests` : step === 1 ? (sorted ? "6 that matter" : `${NOTES.length} requests`) : step === 2 ? (wire ? "Wireframe" : SCREENS[screen].tab) : step === 3 ? (p >= 0.74 ? "0 open · shipped ✓" : "6 that matter") : "10+ hotels in year one";
+  const badge = step === 0 ? `${shown} new requests` : step === 1 ? (sorted ? "6 that matter" : `${NOTES.length} requests`) : step === 2 ? (wipe === 0 ? "Wireframe" : wire ? "Wireframe → final UI" : SCREENS[screen].tab) : step === 3 ? (p >= 0.74 ? "0 open · shipped ✓" : "6 that matter") : "10+ hotels in year one";
 
   return (
     <section className="flowx" id="process" ref={ref} aria-labelledby="process-title">
@@ -122,11 +125,16 @@ export default function ProcessFlow() {
             <>
               <div className="flowx-win" style={{ left: winX, top: winY, width: winW, height: winH }}>
                 <div className="flowx-bar"><i /><i /><i /><span>Apycue · Inbox · sample requests</span><b>{badge}</b></div>
-                <div className={`flowx-screen ${step < 2 ? "ghost" : wire && step === 2 ? "wire" : ""}`}>
+                <div className="flowx-screen">
                   {SCREENS.map((s, i) => (
                     <img key={s.src} src={`${base}${s.src}`} alt={s.alt} className={i === screen ? "on" : ""} aria-hidden={i !== screen} />
                   ))}
-                  <div className="flowx-grid" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <i key={i} />)}</div>
+                  {wire && (
+                    <div className={`flowx-wire${step < 2 ? " ghost" : ""}`} style={{ clipPath: `inset(0 0 0 ${wipe * 100}%)` }}>
+                      <Wireframe />
+                    </div>
+                  )}
+                  {wipe > 0 && wire && <div className="flowx-scan" style={{ left: `${wipe * 100}%` }} aria-hidden="true" />}
                 </div>
               </div>
 
