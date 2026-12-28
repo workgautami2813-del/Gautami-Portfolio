@@ -1037,3 +1037,21 @@ h1,h2,h3{font-weight:400}
 @media (max-width:720px){.case .screen+.screen{margin-top:40px;padding-top:40px}}
 /* Template list on a case study uses the home work layout */
 .case .sub{margin-bottom:24px}
+/* Phone: the four facts are divided by lines */
+@media (max-width:860px){
+  .intro .intro-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:2px solid var(--line);border-radius:0!important}
+  .intro .intro-facts>*{margin:0;padding:20px 0 20px 18px;border-radius:0!important}
+  .intro .intro-facts>:nth-child(odd){padding-left:0;padding-right:12px}
+  .intro .intro-facts>:nth-child(even){border-left:2px solid var(--line)}
+  .intro .intro-facts>:nth-child(n+3){border-top:2px solid var(--line)}
+}
+/* Phone and tablet: show every screen and wireframe whole, never cropped */
+@media (max-width:860px){
+  .how .how-view:has(.how-screen.on){aspect-ratio:2576/1449}
+  .how .how-screen{top:0;bottom:0;left:0;right:0;width:100%}
+  .how .how-screen img{object-fit:contain;object-position:center}
+  .how .how-view:has(.how-ship.on){aspect-ratio:auto}
+  .how .how-ship.on{position:relative;gap:10px;padding:10px}
+  .how .how-shots{flex:none;aspect-ratio:16/9}
+  .how .how-shots img{object-fit:contain;object-position:center}
+}
