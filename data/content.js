@@ -7,7 +7,6 @@ export const profile = {
   email: "work.gautami2813@gmail.com",
   phone: "+91 74879 67832",
   linkedin: "https://www.linkedin.com/in/gautamikharwar/",
-  moreWork: "https://bento.me/gautamiuiux",
   availability: "Open to Senior Product Designer roles · remote, hybrid or on-site",
   quote:
     "AI can draw a screen in seconds. Knowing what it should do is still a designer's job, and that's the part I love.",
