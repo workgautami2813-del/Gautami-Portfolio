@@ -978,7 +978,7 @@ h1,h2,h3{font-weight:400}
 /* Case study labels: plain text with a small orange rectangle between them */
 .case .cover .chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px 0}
 .case .cover .chip{display:inline-flex;align-items:center;border:0;padding:0;background:none;border-radius:0!important}
-.case .cover .chip + .chip::before{content:"";width:18px;height:6px;margin:0 12px;background:var(--accent);border-radius:1px!important}
+.case .cover .chip + .chip::before{content:"";width:6px;height:6px;margin:0 12px;background:var(--accent);border-radius:1px!important}
 /* Case study summary: project facts in a soft panel, results on their own below */
 .case .facts{position:relative;background:none;padding:0 0 36px;margin:40px 0 0}
 .case .facts .label{font:400 13px/1.4 var(--f-body);text-transform:none;letter-spacing:0;color:var(--muted)}
@@ -1029,7 +1029,7 @@ h1,h2,h3{font-weight:400}
 .case .screen{margin:0}
 .case .screen figcaption{margin-top:20px;font-size:15px}
 .case .screen figcaption b{display:flex;align-items:center;gap:12px;font:400 30px/1.2 var(--f-display);letter-spacing:-.01em;margin-bottom:6px}
-.case .screen figcaption b::before{content:"";flex:none;width:18px;height:6px;background:var(--accent);border-radius:1px!important}
+.case .screen figcaption b::before{content:"";flex:none;width:6px;height:6px;background:var(--accent);border-radius:1px!important}
 @media (max-width:720px){.case .gallery{gap:56px}.case .screen figcaption b{font-size:25px}}
 /* A line between one screenshot and the next */
 .case .gallery{gap:0}
@@ -1129,3 +1129,11 @@ h1,h2,h3{font-weight:400}
   .intro .intro-facts>*::after{height:32px;background:linear-gradient(transparent,var(--accent));opacity:0;animation:post-run 3.2s cubic-bezier(.45,0,.55,1) 1.1s infinite}
 }
 @media (max-width:860px) and (prefers-reduced-motion:reduce){.intro .intro-facts>*::before{animation:none}.intro .intro-facts>*::after{display:none}}
+/* Project tags: no line, an orange rectangle between them like the case study label */
+.stack .sc .chips{border:0;padding:0;align-items:center;gap:8px 0}
+.stack .sc .chip{display:inline-flex;align-items:center}
+.stack .sc .chip+.chip::before{content:"";width:6px;height:6px;margin:0 12px;background:var(--accent);border-radius:1px!important}
+/* Square markers have sharp corners */
+.case .cover .chip+.chip::before,.case .screen figcaption b::before,.stack .sc .chip+.chip::before{border-radius:0!important}
+/* A square also leads the first tag */
+.stack .sc .chip:first-child::before{content:"";width:6px;height:6px;margin:0 12px 0 0;background:var(--accent);border-radius:0!important}
