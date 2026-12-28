@@ -34,7 +34,7 @@ export default function Header() {
 
   const close = () => setOpen(false);
   const tel = `tel:${profile.phone.replace(/\s/g, "")}`;
-  const resume = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/Gautami-Kharwar-Resume.pdf`;
+  const resume = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/Gautami-Kharwar-Resume.pdf?v=2`;
   const links = [["Process", "/#process"], ["Work", "/#work"], ["Experience", "/#experience"], ["About", "/#about"]];
 
   return (

@@ -12,7 +12,7 @@ export default function Contact() {
             <a href={`mailto:${profile.email}`}>{profile.email}</a>
             <a href={`tel:${profile.phone.replace(/ /g, "")}`}>{profile.phone}</a>
             <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            <a href={`${base}/Gautami-Kharwar-Resume.pdf`} target="_blank" rel="noopener noreferrer">Resume ↗</a>
+            <a href={`${base}/Gautami-Kharwar-Resume.pdf?v=2`} target="_blank" rel="noopener noreferrer">Resume ↗</a>
             <a href={profile.moreWork} target="_blank" rel="noopener noreferrer">More work ↗</a>
           </nav>
           <span>© 2026 {profile.name}</span>
