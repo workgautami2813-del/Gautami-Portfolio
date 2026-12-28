@@ -1055,3 +1055,33 @@ h1,h2,h3{font-weight:400}
   .how .how-shots{flex:none;aspect-ratio:16/9}
   .how .how-shots img{object-fit:contain;object-position:center}
 }
+/* Phone: only as much space between sections as they need */
+@media (max-width:640px){
+  .home .intro{padding-top:96px;padding-bottom:24px}
+  .home .intro .intro-facts{margin-top:28px}
+  .home .how{margin-top:16px}
+  .home .how .how-stage{gap:20px}
+  .home section.block{padding-top:40px;padding-bottom:0}
+  .home section.block .head{margin-bottom:24px}
+  .home .stack{gap:0}
+  .home .stack .sc{padding:28px 0;gap:18px}
+  .home #about{padding-bottom:40px}
+  .home section.block.doing{padding-top:40px;padding-bottom:40px}
+  .home .do>li{padding-top:20px;padding-bottom:20px}
+  .home .do-along{margin-top:20px}
+  .home div.block{padding-top:40px}
+  .home .found-tools{padding-bottom:28px;margin-bottom:28px}
+  .home .found .head{margin-bottom:0}
+  .home .found-cols{margin-top:24px;gap:28px}
+  .home .found-cols article{padding-block:18px}
+  .home .found-cols article:last-child{border-bottom:0;padding-bottom:0}
+  .bigfoot{margin-top:40px}
+  .case .back{margin-bottom:0}
+  .case .cover{padding-block:16px 0}
+  .case .facts{margin-top:24px;padding-bottom:24px}
+  .case .impact{margin:24px 0}
+  .case .prose{padding-block:24px}
+  .case .gallery{padding-block:4px 24px}
+  .case .screen+.screen{margin-top:28px;padding-top:28px}
+  .case .sub{margin-bottom:8px}
+}
