@@ -34,14 +34,6 @@ export default function Home() {
           <p>Four projects. Each shows the problem, my choices and the result.</p>
         </div>
         <WorkStack projects={projects.filter((p) => !p.hidden)} />
-        <div className="earlier">
-          <div className="ico" aria-hidden="true">2D</div>
-          <div>
-            <h3>Where I started: games and apps</h3>
-            <p>I designed game screens and 2D art at 3WP Infosystem, and mobile apps at Aspirebit Technolab.</p>
-          </div>
-          <span className="label">2018 – 2020</span>
-        </div>
       </section>
 
       <section className="block" id="experience" aria-labelledby="xp-title">

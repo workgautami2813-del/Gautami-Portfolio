@@ -10,6 +10,15 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 export default function WorkStack({ projects }) {
   const ref = useRef(null);
 
+  // Each screenshot keeps its own shape, so hovering can show the whole screen.
+  useEffect(() => {
+    ref.current.querySelectorAll(".sc-art img").forEach((img) => {
+      const set = () => img.naturalHeight && img.style.setProperty("--r", (img.naturalWidth / img.naturalHeight).toFixed(4));
+      if (img.complete) set();
+      else img.addEventListener("load", set, { once: true });
+    });
+  }, []);
+
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const cards = [...ref.current.querySelectorAll(".sc")];
@@ -36,19 +45,12 @@ export default function WorkStack({ projects }) {
     };
   }, []);
 
-  // The "View case" bubble follows the pointer.
-  function follow(e) {
-    const box = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty("--mx", `${e.clientX - box.left}px`);
-    e.currentTarget.style.setProperty("--my", `${e.clientY - box.top}px`);
-  }
-
   const count = String(projects.length).padStart(2, "0");
 
   return (
     <div className="stack" ref={ref}>
       {projects.map((p, i) => (
-        <Link key={p.slug} className={`sc c-${p.color}`} style={{ "--i": i }} href={`/work/${p.slug}/`} onPointerMove={follow}>
+        <Link key={p.slug} className={`sc c-${p.color}`} style={{ "--i": i }} href={`/work/${p.slug}/`}>
           <div className="sc-text">
             <div className="sc-top"><span>{String(i + 1).padStart(2, "0")} / {count}</span><span>{p.period}</span></div>
             <div className="sc-mid">
@@ -63,7 +65,7 @@ export default function WorkStack({ projects }) {
               {p.cardImage ? <img src={`${base}${p.cardImage.src}`} alt={p.cardImage.alt} width="1280" height="720" /> : <CardArt type={p.art} />}
             </div>
           </div>
-          <span className="sc-view" aria-hidden="true">View case</span>
+          <span className="sc-view" aria-hidden="true">View case →</span>
         </Link>
       ))}
     </div>

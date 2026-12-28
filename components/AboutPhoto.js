@@ -19,7 +19,7 @@ const FACE = [
   ".hjjjjwwwwjjjjh.",
   ".jjjjjwwwwjjjjj.",
 ];
-const INK = { h: "#3b241c", s: "#d9a07c", g: "#161716", e: "#161716", m: "#b0525c", w: "#fefcf6", j: "#4a4744" };
+const INK = { h: "#3b241c", s: "#d9a07c", g: "#1C1C1F", e: "#1C1C1F", m: "#b0525c", w: "#FFFFFF", j: "#4a4744" };
 
 export default function AboutPhoto() {
   return (
