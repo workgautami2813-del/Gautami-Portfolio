@@ -1120,3 +1120,12 @@ h1,h2,h3{font-weight:400}
 .home .intro{padding-bottom:0}
 @media (max-width:640px){.home .intro>.wrap::after{margin-top:24px}.home .how{margin-top:32px}}
 @media (min-width:861px) and (min-height:761px){.home .how{margin-top:calc(-1 * max(0px, (100svh - 816px) / 2))}}
+/* Phone facts: each one starts with its own upright line and a light running down it */
+@media (max-width:860px){
+  .intro .intro-facts{border-top:0;gap:24px 16px}
+  .intro .intro-facts>:nth-child(n){position:relative;border:0;padding:2px 0 2px 16px}
+  .intro .intro-facts>*::before,.intro .intro-facts>*::after{content:"";position:absolute;left:0;top:0;width:2px;border-radius:0!important}
+  .intro .intro-facts>*::before{height:100%;background:var(--line);transform-origin:top;animation:line-draw 1.1s var(--ease) both}
+  .intro .intro-facts>*::after{height:32px;background:linear-gradient(transparent,var(--accent));opacity:0;animation:post-run 3.2s cubic-bezier(.45,0,.55,1) 1.1s infinite}
+}
+@media (max-width:860px) and (prefers-reduced-motion:reduce){.intro .intro-facts>*::before{animation:none}.intro .intro-facts>*::after{display:none}}
