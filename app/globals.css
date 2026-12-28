@@ -1155,3 +1155,23 @@ h1,h2,h3{font-weight:400}
 .how .how-view .how-scene,.how .how-view .how-shots,.how .how-view .how-shots img{border-radius:0!important}
 /* No line between the work heading and the first project */
 .home #work .stack .sc:first-child{border-top:0;padding-top:16px}
+/* The highlighted flow row has straight corners */
+.how .how-flow li.team{border-radius:0!important}
+/* Ship step: the screen inside the panel has the same corners as the window */
+.how .how-view .how-ship .how-shots img{inset:0;margin:auto;width:auto;height:auto;max-width:100%;max-height:100%;border-radius:10px!important}
+/* The hero holds the first screen; "How I work" starts clearly after it */
+.home .intro>.wrap::after{display:none}
+.home .how::before{content:"";display:block;height:2px;margin-bottom:96px;background:var(--line);border-radius:0!important}
+.home .intro{padding-bottom:0}
+@media (min-width:861px){
+  .home .intro{min-height:min(94svh,900px);display:flex;flex-direction:column;justify-content:center;padding-top:112px;padding-bottom:32px}
+  .home .intro>.wrap{width:100%}
+  .home .intro h1{font-size:clamp(44px,5.4vw,84px);line-height:1.04}
+  .home .intro .intro-say>:first-child{margin-bottom:20px}
+}
+@media (min-width:861px) and (min-height:761px){.home .how{margin-top:0}}
+@media (max-width:860px){
+  .home .intro{padding-bottom:16px}
+  .home .how{margin-top:32px}
+  .home .how::before{margin-bottom:56px}
+}
