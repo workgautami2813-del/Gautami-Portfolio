@@ -1137,3 +1137,17 @@ h1,h2,h3{font-weight:400}
 .case .cover .chip+.chip::before,.case .screen figcaption b::before,.stack .sc .chip+.chip::before{border-radius:0!important}
 /* A square also leads the first tag */
 .stack .sc .chip:first-child::before{content:"";width:6px;height:6px;margin:0 12px 0 0;background:var(--accent);border-radius:0!important}
+/* Inbox flow: one plain row per step, saying who does what */
+.how .how-flow.how-flow{flex-direction:column;justify-content:center;align-items:stretch;gap:0;padding:2cqw 7%}
+.how .how-flow li{flex:none;display:grid;grid-template-columns:28px 96px minmax(0,1fr);align-items:center;align-self:stretch;gap:14px;padding:2cqw 12px;text-align:left;border-top:1px solid var(--line);border-radius:0!important;font:500 clamp(13px,2.1cqw,17px)/1.3 var(--f-body)}
+.how .how-flow li:first-child{border-top:0}
+.how .how-flow li::before{display:none}
+.how .how-flow li b,.how .how-flow li:last-child b{width:28px;background:var(--surface);color:var(--ink);font-size:12px;border-radius:999px!important}
+.how .how-flow li small{font:600 11px/1.3 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.how .how-flow li.team{background:#FFEDE6;border-radius:10px!important}
+.how .how-flow li.team b{background:var(--accent);color:#fff}
+.how .how-flow li.team small{color:#C2410C}
+@media (max-width:860px){.how .how-flow.how-flow{padding:12px}.how .how-flow li{grid-template-columns:26px 78px minmax(0,1fr);gap:10px;padding:12px 8px}.how .how-flow li b{width:26px}}
+/* Screens and wireframes sit flush: only the window frame is rounded */
+.how .how-view,.how .how-view .how-screen,.how .how-view .how-screen :is(img,.flowx-wire,.flowx-grid,.flowx-grid i){border-radius:0!important}
+.how .how-win{border-radius:10px!important;overflow:hidden}

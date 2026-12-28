@@ -16,7 +16,14 @@ const STEPS = [
 ];
 
 const QUESTIONS = ["Who needs me right now?", "Is the agent replying, or are we?", "Can I step in when a real person is needed?", "Do I have to read the whole chat?", "Which guests are most likely to book?"];
-const FLOW = ["Message arrives", "Agent answers", "Needs you", "Team takes over", "Back to agent"];
+// Who is replying, and when. "team" marks the moment a person steps in.
+const FLOW = [
+  ["Guest", "Asks a question"],
+  ["AI agent", "Answers right away"],
+  ["AI agent", "Asks for help if it is stuck"],
+  ["Hotel team", "Takes over and replies", "team"],
+  ["AI agent", "Takes the chat back when done"],
+];
 // Phones and short screens: nothing is pinned, so nothing gets cut off. Tap a step instead of scrolling.
 const COMPACT = "(max-width: 860px), (max-height: 760px)";
 
@@ -88,7 +95,7 @@ export default function HowIWork() {
               {QUESTIONS.map((q, i) => <span key={q} style={{ "--i": i }}>{q}</span>)}
             </div>
             <ol className={`${scene(1)} how-flow`}>
-              {FLOW.map((f, i) => <li key={f} style={{ "--i": i }}><b>{i + 1}</b>{f}</li>)}
+              {FLOW.map(([who, what, who2], i) => <li key={what} className={who2} style={{ "--i": i }}><b>{i + 1}</b><small>{who}</small><span>{what}</span></li>)}
             </ol>
             <div className={`${scene(2)} how-screen`}>
               <img src={`${base}${INBOX}`} alt="Apycue Inbox with the AI agent answering a guest's question" />
