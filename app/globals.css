@@ -1185,3 +1185,10 @@ h1,h2,h3{font-weight:400}
 .home .intro .intro-facts dt{display:flex;align-items:center;gap:8px}
 .home .intro .intro-facts dt::before{content:"";flex:none;width:6px;height:6px;background:var(--accent);border-radius:0!important}
 .home .intro .intro-facts dd{padding-left:14px;margin-left:0}
+/* Phone: all five steps use the same square window, as desktop keeps one size */
+@media (max-width:860px){
+  .how .how-view.how-view.how-view{aspect-ratio:1/1}
+  .how .how-view:has(.how-screen.on){background:var(--surface)}
+  .how .how-view .how-scene.how-screen{inset:auto 0;top:50%;height:auto;aspect-ratio:2576/1449;translate:0 -50%}
+  .how .how-view .how-ship.on{position:absolute;inset:0;justify-content:center}
+}
