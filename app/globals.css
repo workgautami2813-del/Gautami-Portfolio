@@ -1175,3 +1175,9 @@ h1,h2,h3{font-weight:400}
   .home .how{margin-top:32px}
   .home .how::before{margin-bottom:56px}
 }
+/* First view: the hero, with just the top of the next title showing */
+@media (min-width:861px){
+  .home .intro{min-height:calc(100svh - 170px);padding-bottom:0}
+  .home .how::before{margin-bottom:72px}
+  .home .how .how-stage{align-content:start;justify-content:flex-start;padding-top:32px}
+}
