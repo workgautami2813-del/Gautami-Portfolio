@@ -17,6 +17,9 @@ const STEPS = [
 
 const QUESTIONS = ["Who needs me right now?", "Is the agent replying, or are we?", "Can I step in when a real person is needed?", "Do I have to read the whole chat?", "Which guests are most likely to book?"];
 const FLOW = ["Message arrives", "Agent answers", "Needs you", "Team takes over", "Back to agent"];
+// Phones and short screens: nothing is pinned, so nothing gets cut off. Tap a step instead of scrolling.
+const COMPACT = "(max-width: 860px), (max-height: 760px)";
+
 const CHECKS = ["Developer notes written", "Built screens match the design", "Problems flagged before release"];
 
 export default function HowIWork() {
@@ -24,7 +27,9 @@ export default function HowIWork() {
   const [p, setP] = useState(0);
 
   useEffect(() => {
+    const small = window.matchMedia(COMPACT);
     const onScroll = () => {
+      if (small.matches) return;
       const box = ref.current.getBoundingClientRect();
       const at = Math.min(1, Math.max(0, -box.top / (box.height - window.innerHeight)));
       setP(Math.round(at * 250) / 250);
@@ -47,6 +52,8 @@ export default function HowIWork() {
   const label = step === 3 && wipe < 1 ? "wireframe → final UI" : step === 4 && hot ? "hot leads" : STEPS[step][2];
 
   function go(i) {
+    // Show the finished state of the chosen step straight away.
+    if (window.matchMedia(COMPACT).matches) return setP((i + 0.8) / STEPS.length);
     const el = ref.current;
     const top = el.getBoundingClientRect().top + window.scrollY;
     const at = (i + (i === 3 ? 0.8 : 0.4)) / STEPS.length;
@@ -101,6 +108,9 @@ export default function HowIWork() {
         </div>
 
         <p className="how-caption" aria-live="polite">{STEPS[step][1]}</p>
+        <button type="button" className="how-next" onClick={() => go((step + 1) % STEPS.length)}>
+          {step === STEPS.length - 1 ? "Start again" : `Next: ${STEPS[step + 1][0]}`} <span aria-hidden="true">→</span>
+        </button>
       </div>
     </section>
   );

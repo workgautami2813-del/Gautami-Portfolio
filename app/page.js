@@ -3,6 +3,7 @@ import Greeting from "../components/Greeting";
 import CareerSteps from "../components/CareerSteps";
 import Kit from "../components/Kit";
 import AboutPhoto from "../components/AboutPhoto";
+import DotGrid from "../components/DotGrid";
 import WorkStack from "../components/WorkStack";
 import HowIWork from "../components/HowIWork";
 import { profile, highlights, projects, experience } from "../data/content";
@@ -19,10 +20,13 @@ export default function Home() {
           <a className="hero-link" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         </div>
         <p className="hero-status"><span className="dot" aria-hidden="true" />{profile.availability}</p>
-        <div className="proof" aria-label="Highlights">
-          {highlights.map((h) => (
-            <div key={h.label}><b>{h.value}</b><span>{h.label}</span></div>
-          ))}
+        <div className="proof-panel">
+          <DotGrid />
+          <div className="proof" aria-label="Highlights">
+            {highlights.map((h) => (
+              <div key={h.label}><b>{h.value}</b><span>{h.label}</span></div>
+            ))}
+          </div>
         </div>
       </section>
 
