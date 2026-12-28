@@ -1151,3 +1151,7 @@ h1,h2,h3{font-weight:400}
 /* Screens and wireframes sit flush: only the window frame is rounded */
 .how .how-view,.how .how-view .how-screen,.how .how-view .how-screen :is(img,.flowx-wire,.flowx-grid,.flowx-grid i){border-radius:0!important}
 .how .how-win{border-radius:10px!important;overflow:hidden}
+/* Every step's background fills the window edge to edge */
+.how .how-view .how-scene,.how .how-view .how-shots,.how .how-view .how-shots img{border-radius:0!important}
+/* No line between the work heading and the first project */
+.home #work .stack .sc:first-child{border-top:0;padding-top:16px}
