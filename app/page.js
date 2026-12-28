@@ -12,7 +12,7 @@ import { profile, projects, experience, skills } from "../data/content";
 const FACTS = [
   ["Experience", "8+ years", "Web and mobile"],
   ["Online stores", "60+ designed", "Start to finish"],
-  ["Apycue", "10+ hotels", "In its first year"],
+  ["Projects led", "35+ projects", "Web and mobile"],
   ["AI workflow", "40–50% less", "Design time"],
 ];
 

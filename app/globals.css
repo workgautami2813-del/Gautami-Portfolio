@@ -1085,3 +1085,38 @@ h1,h2,h3{font-weight:400}
   .case .screen+.screen{margin-top:28px;padding-top:28px}
   .case .sub{margin-bottom:8px}
 }
+/* Toolkit: light divider and fully rounded tags */
+.found .found-tools{border-bottom-color:var(--line)}
+.found .found-tools li{border-radius:999px!important;padding-inline:20px}
+/* Desktop: trim space that no content needs */
+@media (min-width:861px){
+  .home .intro{min-height:0;padding-top:144px;padding-bottom:40px}
+  .home .how{margin-top:0}
+  .home section.block{padding-top:56px}
+  .home .stack .sc{padding-block:48px}
+  .home #about{padding-bottom:64px}
+  .home section.block.doing{padding-block:72px}
+  .home div.block{padding-top:72px}
+  .home .found-tools{padding-bottom:48px;margin-bottom:48px}
+  .bigfoot{margin-top:56px}
+}
+/* The pinned process section is centred in the window, so pull its neighbours into the empty part */
+@media (min-width:861px) and (min-height:761px){
+  .home .how{margin-block:calc(-1 * max(0px, (100svh - 736px) / 2))}
+}
+/* Project text: lines split it into number, story and tags, then the link */
+.stack .sc .sc-text{gap:0}
+.stack .sc .sc-top{padding-bottom:14px;border-bottom:2px solid var(--line);border-radius:0!important}
+.stack .sc .sc-mid{padding-top:24px}
+.stack .sc .sc-mid p{margin:14px 0 24px}
+.stack .sc .chips{padding-block:14px;border-block:2px solid var(--line);border-radius:0!important}
+.stack .sc .sc-go{align-self:flex-start;margin-top:24px}
+/* Tags keep only the line underneath */
+.stack .sc .chips{border-top:0;padding-top:0}
+/* Every divider uses the same light line */
+.found .found-cols h3{border-bottom-color:var(--line)}
+/* One line closes the top section before "How I work" */
+.home .intro>.wrap::after{content:"";grid-column:1/-1;order:9;display:block;width:100%;height:2px;margin-top:40px;background:var(--line);border-radius:0!important;position:relative;z-index:1}
+.home .intro{padding-bottom:0}
+@media (max-width:640px){.home .intro>.wrap::after{margin-top:24px}.home .how{margin-top:32px}}
+@media (min-width:861px) and (min-height:761px){.home .how{margin-top:calc(-1 * max(0px, (100svh - 816px) / 2))}}
