@@ -1181,3 +1181,7 @@ h1,h2,h3{font-weight:400}
   .home .how::before{margin-bottom:72px}
   .home .how .how-stage{align-content:start;justify-content:flex-start;padding-top:32px}
 }
+/* Small orange square before each hero stat label */
+.home .intro .intro-facts dt{display:flex;align-items:center;gap:8px}
+.home .intro .intro-facts dt::before{content:"";flex:none;width:6px;height:6px;background:var(--accent);border-radius:0!important}
+.home .intro .intro-facts dd{padding-left:14px;margin-left:0}
