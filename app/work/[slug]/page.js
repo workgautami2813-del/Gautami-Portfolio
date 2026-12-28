@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProcessFlow from "../../../components/ProcessFlow";
 import Journey from "../../../components/Journey";
+import WorkStack from "../../../components/WorkStack";
 import { projects } from "../../../data/content";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -57,23 +58,8 @@ export default async function CaseStudy({ params }) {
 
       {p.sections.map((s, i) =>
         s.templates ? (
-          <div className="work sub" key={i}>
-            {s.templates.map((slug2) => {
-              const t = projects.find((x) => x.slug === slug2);
-              return (
-                <Link key={t.slug} className={`card c-${t.color}`} href={`/work/${t.slug}/`}>
-                  <div className="meta">
-                    <div className="chips"><span className="chip">{t.tags}</span></div>
-                    <h3>{t.cardTitle}</h3>
-                    <p>{t.cardText}</p>
-                    <span className="go">See all pages →</span>
-                  </div>
-                  <div className="art art-shot">
-                    <img src={`${base}${t.cardImage.src}`} alt={t.cardImage.alt} width="1280" height="720" />
-                  </div>
-                </Link>
-              );
-            })}
+          <div className="sub" key={i}>
+            <WorkStack projects={s.templates.map((t) => projects.find((x) => x.slug === t))} cta="See all pages →" />
           </div>
         ) : s.gallery ? (
           <div className="gallery" key={i}>

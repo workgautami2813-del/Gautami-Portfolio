@@ -7,7 +7,7 @@ import CardArt from "./CardArt";
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 // Cards stick and pile up. The one underneath shrinks and dims while the next slides over it.
-export default function WorkStack({ projects }) {
+export default function WorkStack({ projects, cta = "Read case study →" }) {
   const ref = useRef(null);
 
   // Each screenshot keeps its own shape, so hovering can show the whole screen.
@@ -58,7 +58,7 @@ export default function WorkStack({ projects }) {
               <p>{p.cardText}</p>
               <div className="chips">{p.tags.split(" · ").map((t) => <span className="chip" key={t}>{t}</span>)}</div>
             </div>
-            <span className="sc-go">Read case study →</span>
+            <span className="sc-go">{cta}</span>
           </div>
           <div className={`sc-art${p.cardImage ? "" : " drawn"}`} aria-hidden={p.cardImage ? undefined : true}>
             <div className="sc-par">

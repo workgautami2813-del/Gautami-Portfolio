@@ -1035,3 +1035,5 @@ h1,h2,h3{font-weight:400}
 .case .gallery{gap:0}
 .case .screen+.screen{border-top:2px solid var(--line);border-radius:0!important;margin-top:56px;padding-top:56px}
 @media (max-width:720px){.case .screen+.screen{margin-top:40px;padding-top:40px}}
+/* Template list on a case study uses the home work layout */
+.case .sub{margin-bottom:24px}
