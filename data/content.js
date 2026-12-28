@@ -246,11 +246,6 @@ export const projects = [
       ["Where", "Hotel websites"],
       ["Tools", "Figma"],
     ],
-    impact: [
-      ["2", "flows: desktop and mobile web"],
-      ["4", "steps from the home page to the confirmation"],
-      ["4", "popups: room details, coupons, language and currency"],
-    ],
     sections: [
       {
         heading: "The problem",
@@ -400,11 +395,6 @@ export const projects = [
       ["Screens", "Desktop, tablet and mobile"],
       ["Used in", "Apycue's website builder"],
     ],
-    impact: [
-      ["6+", "templates designed and built"],
-      ["21", "pages in the two templates shown here"],
-      ["3", "screen sizes for every page"],
-    ],
     sections: [
       {
         heading: "The problem",
@@ -458,11 +448,6 @@ export const projects = [
       ["Template", "City Hotel"],
       ["Pages", "11, on desktop, tablet and mobile"],
       ["Used in", "Apycue's website builder"],
-    ],
-    impact: [
-      ["11", "pages in the template"],
-      ["3", "screen sizes for every page"],
-      ["1", "template for any city hotel"],
     ],
     sections: [
       {
@@ -581,11 +566,6 @@ export const projects = [
       ["Pages", "10, on desktop, tablet and mobile"],
       ["Used in", "Apycue's website builder"],
     ],
-    impact: [
-      ["10", "pages in the template"],
-      ["3", "screen sizes for every page"],
-      ["1", "template for any resort"],
-    ],
     sections: [
       {
         heading: "Who it is for",
@@ -693,10 +673,11 @@ export const experience = [
 
 export const skills = {
   "What I do": [
-    ["Research and strategy", ["Product discovery", "User research", "Personas and journey mapping", "Usability testing"]],
-    ["Experience design", ["Information architecture", "User flows", "Wireframes and prototypes", "Interaction design"]],
+    ["Discover", ["Stakeholder interviews", "Product discovery", "User research"]],
+    ["Define", ["Personas and journey mapping", "Success metrics", "Information architecture"]],
+    ["Design and test", ["User flows", "Wireframes and prototypes", "Usability testing", "Interaction design"]],
     ["Visual design and systems", ["UI and visual design", "Design systems", "Responsive web and mobile", "Accessibility"]],
-    ["Delivery and leadership", ["Developer handoff and design QA", "Stakeholder management", "Mentoring designers", "AI-assisted design"]],
+    ["Deliver and improve", ["Developer handoff", "Design QA", "Launch support", "Feedback after launch"]],
   ],
   Tools: ["Figma", "FigJam", "Figma MCP", "Claude", "Claude Code", "Hotjar"],
   Education: ["B.E. Computer Engineering, Gujarat Technological University", "Google UX Design Foundations"],

@@ -4,10 +4,10 @@ import { useEffect, useRef } from "react";
 
 // Colour blobs in the portfolio's colours: [colour, offset x, offset y, radius], in the drawing's 1000 x 290 units.
 const BLOBS = [
-  ["#BF471C", 0, 0, 260], // accent orange
-  ["#FFFFFF", 150, -40, 150], // cream
-  ["#6E6E73", -170, 20, 200], // muted grey
-  ["#BF471C", -80, -30, 150],
+  ["#FF5A1F", 0, 0, 260], // accent
+  ["#F4F2EC", 150, -40, 150], // cream
+  ["#6F6C64", -170, 20, 200], // muted grey
+  ["#FF5A1F", -80, -30, 150],
 ];
 
 const WORD = { x: 500, y: 214, textLength: 990, lengthAdjust: "spacingAndGlyphs", textAnchor: "middle" };

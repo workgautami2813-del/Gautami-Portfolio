@@ -47,11 +47,13 @@ export default async function CaseStudy({ params }) {
         ))}
       </div>
 
-      <div className="impact">
-        {p.impact.map(([value, label]) => (
-          <div key={label}><b>{value}</b><span>{label}</span></div>
-        ))}
-      </div>
+      {p.impact && (
+        <div className="impact">
+          {p.impact.map(([value, label]) => (
+            <div key={label}><b>{value}</b><span>{label}</span></div>
+          ))}
+        </div>
+      )}
 
       {p.sections.map((s, i) =>
         s.templates ? (

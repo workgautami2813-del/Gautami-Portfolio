@@ -27,9 +27,9 @@ function AgentArt() {
 
 function SitesArt() {
   const sites = [
-    ["#D9C3A5", "#B4572E"],
-    ["#9DB8B3", "#2F4F4A"],
-    ["#C9B7D6", "#4B3A63"],
+    ["#FFD9C9", "#FF5A1F"],
+    ["#D9D6CE", "#141412"],
+    ["#FFC4AB", "#1F1F1C"],
   ];
   return (
     <div className="sites">
@@ -48,7 +48,7 @@ function FlowArt() {
   return (
     <div className="flow">
       <div className="step"><small>Product</small><div className="ph" /><div className="ln" /><div className="ln s" /></div>
-      <div className="step"><small>Cart</small><div className="ln" /><div className="ln" /><div className="ln s" /><div className="pay" style={{ background: "#9CC3B0" }} /></div>
+      <div className="step"><small>Cart</small><div className="ln" /><div className="ln" /><div className="ln s" /><div className="pay" style={{ background: "#FFD9C9" }} /></div>
       <div className="step"><small>Checkout</small><div className="ln" /><div className="ln s" /><div className="pay" /></div>
     </div>
   );

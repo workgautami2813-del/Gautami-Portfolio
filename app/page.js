@@ -2,39 +2,48 @@ import Link from "next/link";
 import Greeting from "../components/Greeting";
 import CareerSteps from "../components/CareerSteps";
 import Kit from "../components/Kit";
+import WhatIDo from "../components/WhatIDo";
 import AboutPhoto from "../components/AboutPhoto";
-import DotGrid from "../components/DotGrid";
 import WorkStack from "../components/WorkStack";
 import HowIWork from "../components/HowIWork";
-import { profile, highlights, projects, experience } from "../data/content";
+import { profile, projects, experience, skills } from "../data/content";
+
+// Short facts for the top of the page: [label, line 1, line 2].
+const FACTS = [
+  ["Experience", "8+ years", "Web and mobile"],
+  ["Online stores", "60+ designed", "Start to finish"],
+  ["Apycue", "10+ hotels", "In its first year"],
+  ["AI workflow", "40–50% less", "Design time"],
+];
 
 export default function Home() {
   return (
-    <main className="wrap">
-      <section className="hero" aria-labelledby="hero-title">
-        <Greeting />
-        <h1 id="hero-title"><span>AI makes it fast.</span> <em>I make it clear.</em></h1>
-        <p className="lede">I&apos;m Gautami, a Senior Product Designer for AI products and online stores.</p>
-        <div className="hero-actions">
-          <Link className="hero-primary" href="/#work">See my work <span aria-hidden="true">→</span></Link>
-          <a className="hero-link" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-        </div>
-        <p className="hero-status"><span className="dot" aria-hidden="true" />{profile.availability}</p>
-        <div className="proof-panel">
-          <DotGrid />
-          <div className="proof" aria-label="Highlights">
-            {highlights.map((h) => (
-              <div key={h.label}><b>{h.value}</b><span>{h.label}</span></div>
-            ))}
+    <main className="home">
+      <section className="intro" aria-labelledby="hero-title">
+        <div className="wrap">
+          <span className="intro-line" aria-hidden="true"><i /></span>
+          <div className="intro-say">
+            <Greeting />
+            <h1 id="hero-title">
+              <span>Senior Product Designer.</span> <span>AI makes it fast.</span> <span>I make it clear.</span>
+            </h1>
+            <p className="intro-status"><span className="dot" aria-hidden="true" />{profile.availability}</p>
           </div>
+          <dl className="intro-facts">
+            {FACTS.map(([label, first, second]) => (
+              <div key={label}><dt>{label}</dt><dd>{first}<br />{second}</dd></div>
+            ))}
+          </dl>
+          <Link className="intro-go" href="/#work">See my work <span aria-hidden="true">→</span></Link>
         </div>
       </section>
 
+      <div className="wrap">
       <HowIWork />
 
       <section className="block" id="work" aria-labelledby="work-title">
         <div className="head">
-          <h2 id="work-title">Work I&apos;m proud of</h2>
+          <h2 id="work-title">Problems I&apos;ve solved</h2>
           <p>Four projects. Each shows the problem, my choices and the result.</p>
         </div>
         <WorkStack projects={projects.filter((p) => !p.hidden)} />
@@ -60,11 +69,16 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="block" id="skills" aria-labelledby="skills-title">
-        <div className="head"><h2 id="skills-title">My toolbox</h2></div>
-        <Kit />
+      <section className="block doing" id="skills" aria-labelledby="skills-title">
+        <div className="head"><h2 id="skills-title">What I do</h2></div>
+        <WhatIDo groups={Object.values(skills)[0]} />
       </section>
 
+      <div className="block">
+        <Kit />
+      </div>
+
+      </div>
     </main>
   );
 }
