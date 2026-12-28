@@ -4,8 +4,7 @@ import CareerSteps from "../components/CareerSteps";
 import Kit from "../components/Kit";
 import AboutPhoto from "../components/AboutPhoto";
 import WorkStack from "../components/WorkStack";
-import ProcessFlow from "../components/ProcessFlow";
-import Journey from "../components/Journey";
+import HowIWork from "../components/HowIWork";
 import { profile, highlights, projects, experience } from "../data/content";
 
 export default function Home() {
@@ -13,13 +12,10 @@ export default function Home() {
     <main className="wrap">
       <section className="hero" aria-labelledby="hero-title">
         <Greeting />
-        <h1 id="hero-title">I&apos;m Gautami. A Senior Product Designer who makes complex things feel simple, designs <em>AI products</em> and online stores, and stays until they ship.</h1>
-        <p className="lede">
-          8+ years across SaaS, e-commerce, hospitality tech and games. Right now I&apos;m the sole designer at Apycue,
-          building an AI-agent platform that helps hotels win direct bookings and rely less on OTAs.
-        </p>
+        <h1 id="hero-title"><span>AI makes it fast.</span> <em>I make it clear.</em></h1>
+        <p className="lede">I&apos;m Gautami, a Senior Product Designer for AI products and online stores.</p>
         <div className="hero-actions">
-          <Link className="hero-primary" href="/work/apycue/">See the Apycue case study <span aria-hidden="true">→</span></Link>
+          <Link className="hero-primary" href="/#work">See my work <span aria-hidden="true">→</span></Link>
           <a className="hero-link" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         </div>
         <p className="hero-status"><span className="dot" aria-hidden="true" />{profile.availability}</p>
@@ -30,27 +26,26 @@ export default function Home() {
         </div>
       </section>
 
-      <ProcessFlow />
-      <Journey />
+      <HowIWork />
 
       <section className="block" id="work" aria-labelledby="work-title">
         <div className="head">
-          <h2 id="work-title">Selected work</h2>
-          <p>Four projects that show how I think: the problem, the decisions, and what changed.</p>
+          <h2 id="work-title">Work I&apos;m proud of</h2>
+          <p>Four projects. Each shows the problem, my choices and the result.</p>
         </div>
         <WorkStack projects={projects.filter((p) => !p.hidden)} />
         <div className="earlier">
           <div className="ico" aria-hidden="true">2D</div>
           <div>
-            <h3>Earlier: game UI and mobile apps</h3>
-            <p>Game UI, 2D assets and interaction flows for casual games at 3WP Infosystem, and client mobile apps at Aspirebit Technolab.</p>
+            <h3>Where I started: games and apps</h3>
+            <p>I designed game screens and 2D art at 3WP Infosystem, and mobile apps at Aspirebit Technolab.</p>
           </div>
           <span className="label">2018 – 2020</span>
         </div>
       </section>
 
       <section className="block" id="experience" aria-labelledby="xp-title">
-        <div className="head"><h2 id="xp-title">Experience</h2><p>Five roles over 8+ years, all hands-on design.</p></div>
+        <div className="head"><h2 id="xp-title">Experience</h2><p>Five roles in 8+ years, one step at a time. Always hands-on.</p></div>
         <CareerSteps items={experience} />
       </section>
 
@@ -60,15 +55,20 @@ export default function Home() {
           <div>
             <p className="me-lead">I&apos;m Gautami: a maker at heart, a problem solver by instinct, and someone who cares about the smallest details.</p>
             <p>I was the kid always making something: posters, patterns, little things for home. It took me years to see that what I loved was the problem behind each one. I had been designing all along.</p>
-            <p>I went on to study computer engineering, but the designer in me never went quiet. While I learned how things are built, I kept wondering how they could feel easier for the people using them. So in 2018 I followed that pull into design, and solving problems has been my favourite part ever since.</p>
-            <p>Today I bring that same curiosity to teams building complex products. I take the work from discovery and user flows to polished UI, so the product feels simple to use. Then I stay close to developers until it ships, with clear specs, build reviews and UX fixes before release.</p>
-            <p>I use Claude and the Figma MCP to explore ideas and generate starting screens, then make the design decisions myself. I also mentor junior designers and help set team design standards.</p>
+            <p>Then I studied computer engineering, but the designer in me stayed loud. While learning how things are built, I kept asking how they could be easier to use. In 2018, I moved into design. Solving problems is still my favourite part.</p>
+            <p>Today I help teams make complex products simple. I go from early questions and user flows to the final screens. Then I work with developers until it ships.</p>
+            <p>I use Claude and the Figma MCP to try ideas and make first drafts. The final design choices are mine. I also mentor junior designers and help set team standards.</p>
             <p className="me-quote">{profile.quote}</p>
           </div>
           <AboutPhoto />
         </div>
+      </section>
+
+      <section className="block" id="skills" aria-labelledby="skills-title">
+        <div className="head"><h2 id="skills-title">My toolbox</h2></div>
         <Kit />
       </section>
+
     </main>
   );
 }

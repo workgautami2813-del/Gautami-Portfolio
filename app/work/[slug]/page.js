@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import ProcessFlow from "../../../components/ProcessFlow";
+import Journey from "../../../components/Journey";
 import { projects } from "../../../data/content";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -100,6 +102,9 @@ export default async function CaseStudy({ params }) {
           </div>
         )
       )}
+
+      {slug === "apycue" && <ProcessFlow />}
+      {slug === "booking-engine" && <Journey inCaseStudy />}
 
       <div className="next">
         {prev ? (

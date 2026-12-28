@@ -41,7 +41,7 @@ export default function AboutPhoto() {
               <g className="pol-blink" fill={INK.s}><rect x="5" y="6" width="1" height="1" /><rect x="10" y="6" width="1" height="1" /></g>
             </svg>
           </div>
-          <p>Also me, in fewer pixels</p>
+          <p>Me, pixel edition</p>
         </div>
       </div>
     </figure>

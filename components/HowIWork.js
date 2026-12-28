@@ -1,0 +1,107 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Wireframe from "./Wireframe";
+
+const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
+const INBOX = "/screens/Inbox%20v3A%20%E2%80%93%20Monochrome.png";
+
+// One project from start to finish: the Apycue Inbox. Every step shows the same work.
+const STEPS = [
+  ["Ask", "I ask questions until the real problem shows up.", "questions from hotel teams"],
+  ["Map", "I plan the user's path before I draw any screen.", "conversation flow"],
+  ["Sketch", "I try ideas fast with simple wireframes, Claude and the Figma MCP.", "wireframe"],
+  ["Design", "I turn the best idea into a clean screen that matches the rest.", "final UI"],
+  ["Ship", "I stay with developers and fix problems before release.", "team takes over"],
+];
+
+const QUESTIONS = ["Who needs me right now?", "Is the agent replying, or are we?", "Can I step in when a real person is needed?", "Do I have to read the whole chat?", "Which guests are most likely to book?"];
+const FLOW = ["Message arrives", "Agent answers", "Needs you", "Team takes over", "Back to agent"];
+const CHECKS = ["Developer notes written", "Built screens match the design", "Problems flagged before release"];
+
+export default function HowIWork() {
+  const ref = useRef(null);
+  const [p, setP] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const box = ref.current.getBoundingClientRect();
+      const at = Math.min(1, Math.max(0, -box.top / (box.height - window.innerHeight)));
+      setP(Math.round(at * 250) / 250);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  const step = Math.min(STEPS.length - 1, Math.floor(p * STEPS.length));
+  // During the Design step the wireframe wipes away to show the finished screen.
+  const wipe = Math.min(1, Math.max(0, (p * STEPS.length - 3) / 0.7));
+
+  // Ship shows two more states of the same screen.
+  const hot = p >= 0.9;
+  const label = step === 3 && wipe < 1 ? "wireframe → final UI" : step === 4 && hot ? "hot leads" : STEPS[step][2];
+
+  function go(i) {
+    const el = ref.current;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const at = (i + (i === 3 ? 0.8 : 0.4)) / STEPS.length;
+    window.scrollTo({ top: top + (el.offsetHeight - window.innerHeight) * at });
+  }
+
+  const scene = (i) => `how-scene${step === i || (i === 2 && step === 3) ? " on" : ""}`;
+
+  return (
+    <section className="how" id="process" ref={ref} aria-labelledby="how-title">
+      <div className="how-stage">
+        <div className="how-head">
+          <h2 id="how-title">How I work: <span>ask first, draw later.</span></h2>
+          <p>Follow one real project: the Apycue Inbox, where hotel teams and an AI agent reply to guests.</p>
+        </div>
+
+        <ol className="how-steps">
+          {STEPS.map(([name, text], i) => (
+            <li key={name} className={i === step ? "on" : i < step ? "done" : ""}>
+              <button type="button" aria-current={i === step ? "step" : undefined} onClick={() => go(i)}>
+                <small>0{i + 1}</small>{name}
+              </button>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div className="how-win">
+          <div className="how-bar"><i /><i /><i /><span>Apycue Inbox · {label}</span></div>
+          <div className="how-view">
+            <div className={`${scene(0)} how-notes`}>
+              {QUESTIONS.map((q, i) => <span key={q} style={{ "--i": i }}>{q}</span>)}
+            </div>
+            <ol className={`${scene(1)} how-flow`}>
+              {FLOW.map((f, i) => <li key={f} style={{ "--i": i }}><b>{i + 1}</b>{f}</li>)}
+            </ol>
+            <div className={`${scene(2)} how-screen`}>
+              <img src={`${base}${INBOX}`} alt="Apycue Inbox with the AI agent answering a guest's question" />
+              <div className="flowx-wire how-wire" style={{ clipPath: `inset(0 0 0 ${wipe * 100}%)` }}><Wireframe /></div>
+              {wipe > 0 && wipe < 1 && <div className="flowx-scan" style={{ left: `${wipe * 100}%` }} aria-hidden="true" />}
+            </div>
+            <div className={`${scene(4)} how-ship`}>
+              <div className="how-shots">
+                <img className={hot ? "" : "on"} src={`${base}/screens/inbox-team.webp`} alt="Apycue Inbox after a staff member took over the conversation" />
+                <img className={hot ? "on" : ""} src={`${base}/screens/Inbox%20v3A%20%E2%80%93%20Hot%20leads.png`} alt="Apycue Inbox filtered to the guests most likely to book" />
+              </div>
+              <ul>
+                {CHECKS.map((c, i) => <li key={c} style={{ "--i": i }}><b>✓</b>{c}</li>)}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <p className="how-caption" aria-live="polite">{STEPS[step][1]}</p>
+      </div>
+    </section>
+  );
+}

@@ -10,14 +10,14 @@ export const profile = {
   moreWork: "https://bento.me/gautamiuiux",
   availability: "Open to Senior Product Designer roles · remote, hybrid or on-site",
   quote:
-    "AI can generate a screen in seconds. Deciding what the product should actually do is still a designer's job, and that's the part I love.",
+    "AI can draw a screen in seconds. Knowing what it should do is still a designer's job, and that's the part I love.",
 };
 
 export const highlights = [
-  { value: "8+", label: "years designing web and mobile products" },
-  { value: "60+", label: "e-commerce stores designed end to end" },
-  { value: "10+", label: "hotels onboarded in Apycue's first year" },
-  { value: "40–50%", label: "less design time with my AI workflow" },
+  { value: "8+", label: "years of designing web and mobile products" },
+  { value: "60+", label: "online stores designed from start to finish" },
+  { value: "10+", label: "hotels joined Apycue in its first year" },
+  { value: "40–50%", label: "less design time, thanks to my AI workflow" },
 ];
 
 export const projects = [
@@ -31,7 +31,7 @@ export const projects = [
     tags: "AI · SaaS · Hospitality",
     cardTitle: "Apycue: an AI agent platform for hotels",
     cardText:
-      "I designed the whole product on my own, from the first idea to every screen.",
+      "I designed the whole product alone, from the first idea to the last screen.",
     chips: ["Apycue", "Aug 2025 – now"],
     title: "Designing Apycue, an AI agent for hotels, as the only designer",
     intro:
@@ -181,6 +181,51 @@ export const projects = [
     ],
   },
   {
+    slug: "ecommerce",
+    color: "shop",
+    art: "flow",
+    period: "2020 – 2025",
+    tags: "E-commerce · Design systems",
+    cardTitle: "60+ online stores, home page to checkout",
+    cardText:
+      "Every step of shopping, for brands at Aureate Labs and Ayu Developers, plus the design systems behind them.",
+    chips: ["Aureate Labs · Ayu Developers", "2020 – 2025"],
+    title: "60+ online stores, from home page to checkout",
+    intro:
+      "Five years of designing B2C e-commerce: the full shopping journey, the design systems that kept it consistent, and later leading junior designers on it.",
+    facts: [
+      ["Role", "Senior UI/UX Designer"],
+      ["Scope", "Full shopping journey"],
+      ["Team", "Developers, PMs, junior designers"],
+      ["Tools", "Figma, Adobe XD"],
+    ],
+    impact: [
+      ["30+", "stores designed end to end at Aureate Labs"],
+      ["35+", "web and mobile projects led at Ayu Developers"],
+      ["1", "design system per project, set before the inner pages"],
+    ],
+    sections: [
+      {
+        heading: "What I did",
+        paragraphs: [
+          "At Aureate Labs I designed stores end to end: home page, product pages, cart and checkout. I ran usability testing and changed designs based on what we learned.",
+          "At Ayu Developers I moved into a senior role. I designed each project's home page and set its design system, colours and typography. Junior designers then built the inner pages on that system, and I reviewed their work and helped them improve it.",
+        ],
+      },
+      {
+        heading: "Key decisions",
+        decisions: [
+          ["Design system first.", "Setting colours, type and components before the inner pages kept 35+ projects consistent and made junior designers faster."],
+          ["Checkout gets the most care.", "It is the step where a store wins or loses the sale, so it got the most testing and iteration."],
+          ["Review, don't redo.", "Giving junior designers specific feedback raised quality across the team instead of creating a bottleneck."],
+        ],
+      },
+      {
+        shot: ["Add one store's journey here", "Home page, product page, cart and checkout for one brand you can show."],
+      },
+    ],
+  },
+  {
     slug: "booking-engine",
     color: "booking",
     wide: true,
@@ -190,7 +235,7 @@ export const projects = [
     tags: "Booking engine · Web and mobile",
     cardTitle: "Apycue booking engine: from search to confirmation",
     cardText:
-      "The booking flow on a hotel's own website, designed for desktop and for phones.",
+      "Guests book a room on the hotel's own website, on a laptop or a phone.",
     chips: ["Apycue", "Aug 2025 – now"],
     title: "Designing the booking engine for hotel websites, on desktop and mobile",
     intro:
@@ -344,7 +389,7 @@ export const projects = [
     tags: "Website templates",
     cardTitle: "6+ hotel website templates",
     cardText:
-      "Ready-made websites for hotels. We add the hotel's own content, and the site is ready.",
+      "Ready-made hotel websites. Add the hotel's content and it's ready to go.",
     chips: ["Apycue", "Website templates"],
     title: "Hotel website templates",
     intro:
@@ -636,59 +681,14 @@ export const projects = [
       },
     ],
   },
-  {
-    slug: "ecommerce",
-    color: "shop",
-    art: "flow",
-    period: "2020 – 2025",
-    tags: "E-commerce · Design systems",
-    cardTitle: "60+ online stores, home page to checkout",
-    cardText:
-      "The full shopping journey for B2C brands at Aureate Labs and Ayu Developers, plus the design systems behind them.",
-    chips: ["Aureate Labs · Ayu Developers", "2020 – 2025"],
-    title: "60+ online stores, from home page to checkout",
-    intro:
-      "Five years of designing B2C e-commerce: the full shopping journey, the design systems that kept it consistent, and later leading junior designers on it.",
-    facts: [
-      ["Role", "Senior UI/UX Designer"],
-      ["Scope", "Full shopping journey"],
-      ["Team", "Developers, PMs, junior designers"],
-      ["Tools", "Figma, Adobe XD"],
-    ],
-    impact: [
-      ["30+", "stores designed end to end at Aureate Labs"],
-      ["35+", "web and mobile projects led at Ayu Developers"],
-      ["1", "design system per project, set before the inner pages"],
-    ],
-    sections: [
-      {
-        heading: "What I did",
-        paragraphs: [
-          "At Aureate Labs I designed stores end to end: home page, product pages, cart and checkout. I ran usability testing and changed designs based on what we learned.",
-          "At Ayu Developers I moved into a senior role. I designed each project's home page and set its design system, colours and typography. Junior designers then built the inner pages on that system, and I reviewed their work and helped them improve it.",
-        ],
-      },
-      {
-        heading: "Key decisions",
-        decisions: [
-          ["Design system first.", "Setting colours, type and components before the inner pages kept 35+ projects consistent and made junior designers faster."],
-          ["Checkout gets the most care.", "It is the step where a store wins or loses the sale, so it got the most testing and iteration."],
-          ["Review, don't redo.", "Giving junior designers specific feedback raised quality across the team instead of creating a bottleneck."],
-        ],
-      },
-      {
-        shot: ["Add one store's journey here", "Home page, product page, cart and checkout for one brand you can show."],
-      },
-    ],
-  },
 ];
 
 export const experience = [
-  { when: "Aug 2025 – Present", role: "Product Designer", current: true, company: "Apycue", text: "Sole designer for an AI-agent platform for hotels. Product flow, website templates, design system and design QA." },
-  { when: "Aug 2023 – Aug 2025", role: "Senior UI/UX Designer", company: "Ayu Developers", text: "35+ web and mobile projects, mostly e-commerce. Owned home pages and design systems, guided junior designers." },
-  { when: "Aug 2020 – Aug 2023", role: "Senior UI/UX Designer", company: "Aureate Labs", text: "30+ e-commerce stores end to end, from home page to checkout. Design systems and usability testing." },
-  { when: "Aug 2018 – Aug 2020", role: "UI/UX Designer, 2D Games & Web", company: "3WP Infosystem", text: "Game UI, 2D assets and interaction flows for casual games; UI for internal web tools." },
-  { when: "Jan 2018 – Aug 2018", role: "UI/UX Designer", company: "Aspirebit Technolab", text: "App flows and screens for client mobile apps, plus 2D game flows and in-app graphics." },
+  { when: "Aug 2025 – Present", role: "Product Designer", current: true, company: "Apycue", text: "The only designer on an AI agent platform for hotels. I design the flows, website templates and design system, then check the build." },
+  { when: "Aug 2023 – Aug 2025", role: "Senior UI/UX Designer", company: "Ayu Developers", text: "35+ web and mobile projects, mostly online stores. I led home pages and design systems, and guided junior designers." },
+  { when: "Aug 2020 – Aug 2023", role: "Senior UI/UX Designer", company: "Aureate Labs", text: "30+ online stores, from home page to checkout. I also built design systems and ran usability tests." },
+  { when: "Aug 2018 – Aug 2020", role: "UI/UX Designer, 2D Games & Web", company: "3WP Infosystem", text: "Screens, 2D art and user flows for casual games, plus screens for internal web tools." },
+  { when: "Jan 2018 – Aug 2018", role: "UI/UX Designer", company: "Aspirebit Technolab", text: "Screens and flows for client mobile apps, plus game flows and in-app graphics." },
 ];
 
 export const skills = {

@@ -32,7 +32,7 @@ function Art({ type }) {
   return <div className="j-art"><span className="j-pill j-none">No rooms on your dates</span><div className="j-dates">{["Day before", "Next day", "+2 days"].map((d, i) => <span key={d} style={{ "--i": i }}>{d}</span>)}</div></div>;
 }
 
-export default function Journey() {
+export default function Journey({ inCaseStudy }) {
   const ref = useRef(null);
   const [on, setOn] = useState(false);
 
@@ -82,7 +82,7 @@ export default function Journey() {
           </div>
         ))}
       </div>
-      <Link className="btn" href="/work/booking-engine/">See the booking engine case study</Link>
+      {!inCaseStudy && <Link className="btn" href="/work/booking-engine/">See the booking engine case study</Link>}
     </section>
   );
 }
