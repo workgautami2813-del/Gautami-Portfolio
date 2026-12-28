@@ -136,7 +136,7 @@ section.block{padding-block:72px 8px}
 .foot-links a{color:inherit;text-decoration:none;overflow-wrap:anywhere}
 .foot-links a:hover{color:var(--accent)}
 .foot-links span{color:var(--muted)}
-.bigword{display:block;width:100%;height:auto;padding-block:8px 28px;font:700 270px var(--f-display);touch-action:pan-y}
+.bigword{display:block;width:100%;height:auto;padding-block:8px 20px;font:700 270px var(--f-display);touch-action:pan-y}
 .bigword text{font:700 270px var(--f-display)}
 .bigword-line{fill:var(--charcoal);paint-order:stroke;stroke:color-mix(in srgb,var(--bg) 55%,var(--charcoal));stroke-width:2px;vector-effect:non-scaling-stroke;transition:stroke .4s}
 .bigword-colour{opacity:0;transition:opacity .5s var(--ease)}
@@ -1192,3 +1192,118 @@ h1,h2,h3{font-weight:400}
   .how .how-view .how-scene.how-screen{inset:auto 0;top:50%;height:auto;aspect-ratio:2576/1449;translate:0 -50%}
   .how .how-view .how-ship.on{position:absolute;inset:0;justify-content:center}
 }
+/* Maroon hero with a square trail behind the text */
+.home .intro{position:relative;overflow:hidden;background:#692B26;color:#F4F2EC;border-radius:0!important}
+.home .intro .hero-trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.home .intro>.wrap{position:relative;z-index:1}
+.home .intro h1,.home .intro .intro-facts dd,.home .intro .intro-go{color:#F4F2EC}
+.home .intro .hello,.home .intro .hello b,.home .intro .hello span,.home .intro .intro-status,.home .intro .intro-facts dt{color:#D9C3C0}
+.home .intro .hello svg{fill:#F4F2EC}
+.home .intro .intro-go:hover,.home .intro .intro-go:focus-visible{color:#FFFFFF}
+.home .intro .intro-line{background:rgba(244,242,236,.22)}
+.home .intro .intro-line i{background:linear-gradient(transparent,#FF5A1F)}
+.home .how::before{visibility:hidden}
+@media (max-width:860px){.home .intro{padding-bottom:40px}.home .intro .intro-facts>*::before{background-color:rgba(244,242,236,.22)}}
+/* Secondary colour: maroon takes the place of near-black surfaces. Orange stays the accent. */
+:root{--secondary:#692B26}
+.block.doing,.flowx-bar b,.j-dates span,.j-pill.dark,.j-pill.good,.j-art .rise,.j-art .tread,.how .how-notes span:nth-child(4),.how-next,.nav a.btn.talk:hover{background-color:var(--secondary)!important}
+.do-frame>i{background:var(--secondary)}
+/* softer creams and a lighter orange so small text stays readable on maroon */
+.block.doing,.block.doing p,.block.doing li,.block.doing li :is(h3,span,p){--muted:#D9C3C0}
+.block.doing .do-no{color:#FF8A5C}
+.block.doing .do>li{border-color:rgba(244,242,236,.18)}
+.block.doing{box-shadow:0 0 0 100vmax var(--secondary)}
+.doing .do ul,.doing .do-detail p,.doing .do-along{color:#D9C3C0}
+.doing .do-cursor b{color:#141412}
+.doing .do>li:not([data-on="true"]) h3{color:#C3A29E}
+/* The same square trail on "What I do", spanning the full width of the panel */
+.block.doing{position:relative}
+.block.doing>.hero-trail{position:absolute;top:0;left:calc(50% - 50vw);width:100vw;height:100%;pointer-events:none}
+.block.doing>:not(.hero-trail){position:relative;z-index:1}
+/* Question notes sit flat */
+.how .how-notes span{box-shadow:none!important}
+/* Ask step: every question first, then the shortlist of five */
+.how .how-cloud{list-style:none;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:1.4cqw;padding:3cqw;margin:0}
+.how .how-cloud li{padding:1.3cqw 1.8cqw;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px!important;font:500 clamp(11px,1.8cqw,15px)/1.3 var(--f-body);transition:opacity .45s,translate .55s var(--ease),background-color .35s,color .35s,border-color .35s}
+.how .how-cloud li.keep{background:var(--accent);border-color:var(--accent);color:#fff}
+.how .how-cloud li.out{opacity:0;translate:0 36px}
+.how .how-view .how-notes.on:not(.picked) span{opacity:0;translate:0 16px}
+@media (max-width:860px){.how .how-cloud{gap:6px;padding:10px}.how .how-cloud li{padding:6px 9px;font-size:11px}}
+@media (max-width:860px){.how .how-cloud{gap:5px;padding:8px}.how .how-cloud li{padding:4px 8px;font-size:10.5px}}
+/* The middle question sits a little lower than its neighbours */
+@media (min-width:861px){.how .how-notes span:nth-child(2){top:30%}}
+/* Map step: numbers joined by a line, arriving one after another */
+.how .how-flow li{position:relative;border-top:0;opacity:0;translate:0 12px;transition:opacity .4s calc(var(--i) * .28s),translate .5s var(--ease) calc(var(--i) * .28s)}
+.how .how-flow.on li{opacity:1;translate:0 0}
+.how .how-flow li b{position:relative;z-index:2}
+.how .how-flow li:not(:last-child)::after{content:"";position:absolute;z-index:1;left:25px;top:calc(50% + 14px);width:2px;height:calc(100% - 28px);background:#D3D0C7;border-radius:0!important;transform:scaleY(0);transform-origin:top;transition:transform .3s linear calc(var(--i) * .28s + .2s)}
+.how .how-flow.on li:not(:last-child)::after{transform:scaleY(1)}
+@media (max-width:860px){.how .how-flow li:not(:last-child)::after{left:20px;top:calc(50% + 13px);height:calc(100% - 26px)}}
+@media (prefers-reduced-motion:reduce){.how .how-flow li,.how .how-flow li::after{transition:none}}
+/* The square trail in the footer, behind the links and away from "let's talk" */
+.bigfoot{position:relative}
+.bigfoot>.hero-trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bigfoot>.wrap{position:relative;z-index:1}
+/* G logo beside the name */
+.top .brand .logo{flex:none;width:26px;height:25px;border-radius:0!important}
+.bigfoot .foot-links nav{align-items:center}
+.foot-links .logo{width:22px;height:21px;border-radius:0!important}
+/* Desktop hero: facts sit at the bottom, level with "See my work" */
+@media (min-width:861px){.home .intro .intro-facts{align-self:end;padding-bottom:6px}}
+/* Name lives in the hero on the home page */
+.home .intro .intro-name{grid-area:facts;margin:0;font:400 clamp(34px,3.4vw,48px)/1.05 var(--f-display);letter-spacing:-.02em;color:#F4F2EC}
+@media (min-width:861px){.home .intro .intro-name{align-self:start}}
+@media (max-width:860px){.home .intro>.wrap{grid-template-areas:"name" "say" "go" "facts"}.home .intro .intro-name{grid-area:name}}
+/* Desktop hero: name on two lines, taller section */
+@media (min-width:861px){
+  .home .intro .intro-name{justify-self:start;max-width:min-content}
+  .home .intro{min-height:calc(100svh - 72px)}
+}
+/* Box grid behind the hero, same 24px squares as the cursor trail */
+.home .intro{background-color:#692B26;background-image:linear-gradient(to right,rgba(244,242,236,.018) 1px,transparent 1px),linear-gradient(to bottom,rgba(244,242,236,.018) 1px,transparent 1px);background-size:24px 24px;background-position:0 0}
+/* The same box grid on What I do and the footer; drawn on the trail canvas so the squares line up */
+.block.doing>.hero-trail,.bigfoot>.hero-trail{background-image:linear-gradient(to right,rgba(244,242,236,.018) 1px,transparent 1px),linear-gradient(to bottom,rgba(244,242,236,.018) 1px,transparent 1px);background-size:24px 24px}
+.block.doing>.hero-trail{border-radius:0!important}
+.bigfoot>.hero-trail{border-radius:inherit!important}
+/* Footer runs edge to edge with square corners */
+.bigfoot,.bigfoot>.hero-trail{border-radius:0!important;margin-left:0;margin-right:0}
+/* Black brand marks in the toolkit tags */
+.found .found-tools li{display:inline-flex;align-items:center;gap:8px}
+.found .found-tools li svg{flex:none;width:14px;height:14px;fill:#141412}
+/* No line under the last Education and Growth entry */
+.found .found-cols section article:last-of-type{border-bottom:0!important}
+/* Home: heading, steps and work stacked top to bottom, lined up on the left */
+.flowx.home-flow .flowx-stage{align-items:flex-start}
+.flowx.home-flow h2{margin:0;max-width:none;text-align:left;font:400 40px/1.04 var(--f-display);letter-spacing:-.022em}
+.flowx.home-flow h2 span{font-style:italic;font-synthesis-style:auto}
+.flowx.home-flow .flowx-steps{justify-content:flex-start}
+.flowx.home-flow .flowx-canvas{align-self:stretch}
+.flowx.home-flow .flowx-caption{align-self:center}
+.flowx-sub{display:none}
+@media (min-width:861px){
+  .flowx.home-flow h2{font-size:clamp(42px,min(5vw,8vh),68px)}
+  .flowx.home-flow .flowx-sub{display:block;margin:0;font:400 17px/1.5 var(--f-body);color:var(--muted)}
+  .flowx.home-flow .flowx-steps button:not(.on){padding-inline:14px}
+  .flowx.home-flow .flowx-steps li:first-child button{margin-left:0}
+}
+/* Breathing room between the steps and the work */
+.flowx.home-flow .flowx-steps{margin-bottom:12px}
+@media (min-width:861px){.flowx.home-flow .flowx-steps{margin-top:8px;margin-bottom:clamp(56px,11vh,104px)}}
+/* Project screens sit on the maroon box grid so they stand out */
+.stack .sc-art,.stack .sc-art.drawn{background-color:#1B2358;background-image:linear-gradient(to right,rgba(244,242,236,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(244,242,236,.05) 1px,transparent 1px);background-size:24px 24px}
+.stack .sc-art:not(.drawn) img{border:0;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+/* The pixel character waves, and opens the resume when clicked */
+.pol-px{position:relative}
+.pol-hi{display:flex;align-items:flex-end;justify-content:center;width:100%;height:100%;visibility:hidden;transition:visibility 0s .4s}
+.polaroid:hover .pol-hi,.polaroid:focus-within .pol-hi{visibility:visible}
+.polaroid:focus-within .pol-in{transform:rotateY(180deg)}
+.pol-wave{position:absolute;right:8%;top:42%;font-size:52px;line-height:1;transform-origin:70% 80%;animation:pol-wave 1.8s ease-in-out infinite;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
+.pol-tip{position:absolute;left:50%;top:10px;translate:-50% 0;white-space:nowrap;padding:8px 12px;border-radius:999px;background:var(--ink);color:#fff;font:600 12px/1 var(--f-body)}
+.pol-hi:hover .pol-tip,.pol-hi:focus-visible .pol-tip{background:var(--accent)}
+@keyframes pol-wave{0%,55%,100%{rotate:0deg}10%,30%{rotate:18deg}20%,40%{rotate:-10deg}}
+@media (prefers-reduced-motion:reduce){.pol-wave{animation:none}}
+/* Desktop: project panels 80px taller */
+@media (min-width:861px){.stack .sc-art,.stack .sc-art.drawn{height:420px}}
+/* Inner pages: keep "All work" clear of the floating header */
+main.case{padding-top:120px}
+@media (max-width:860px){main.case{padding-top:96px}.foot-links nav{row-gap:0!important}}

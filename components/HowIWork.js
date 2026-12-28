@@ -16,6 +16,16 @@ const STEPS = [
 ];
 
 const QUESTIONS = ["Who needs me right now?", "Is the agent replying, or are we?", "Can I step in when a real person is needed?", "Do I have to read the whole chat?", "Which guests are most likely to book?"];
+// Everything heard before the shortlist. A number marks a question that makes the final five;
+// each of the others is a smaller version of one of them.
+const ASKED = [
+  "Did the agent miss anyone?", 0, "Who is replying to this guest?",
+  "Is this chat urgent?", 1, "What did the agent promise?",
+  "Can I pause the agent?", 2, "Who handled this last?",
+  "Did the guest get an answer?", 3, "What dates does the guest want?",
+  "Has the guest asked about price?", 4, "Who is waiting the longest?",
+  "Can I give the chat back?",
+];
 // Who is replying, and when. "team" marks the moment a person steps in.
 const FLOW = [
   ["Guest", "Asks a question"],
@@ -32,6 +42,29 @@ const CHECKS = ["Developer notes written", "Built screens match the design", "Pr
 export default function HowIWork() {
   const ref = useRef(null);
   const [p, setP] = useState(0);
+  const view = useRef(null);
+  const auto = useRef(0);
+
+  // Phones and short screens don't scroll through the steps, so the shortlist plays once when seen.
+  useEffect(() => {
+    if (!window.matchMedia(COMPACT).matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return setP(0.16);
+    const seen = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      seen.disconnect();
+      let at = 0;
+      auto.current = setInterval(() => {
+        at += 0.01;
+        setP(at);
+        if (at >= 0.16) clearInterval(auto.current);
+      }, 260);
+    }, { threshold: 0.6 });
+    seen.observe(view.current);
+    return () => {
+      seen.disconnect();
+      clearInterval(auto.current);
+    };
+  }, []);
 
   useEffect(() => {
     const small = window.matchMedia(COMPACT);
@@ -56,14 +89,19 @@ export default function HowIWork() {
 
   // Ship shows two more states of the same screen.
   const hot = p >= 0.9;
-  const label = step === 3 && wipe < 1 ? "wireframe → final UI" : step === 4 && hot ? "hot leads" : STEPS[step][2];
+  // Inside Ask: the extra questions drop away one by one, then the five that matter stay.
+  const ask = p * STEPS.length;
+  const picked = ask >= 0.72;
+  const dropped = Math.max(0, Math.floor((ask - 0.18) / 0.05) + 1);
+  const label = step === 0 && !picked ? `${ASKED.length - Math.min(dropped, ASKED.length - QUESTIONS.length)} questions, shortlisting` : step === 3 && wipe < 1 ? "wireframe → final UI" : step === 4 && hot ? "hot leads" : STEPS[step][2];
 
   function go(i) {
+    clearInterval(auto.current);
     // Show the finished state of the chosen step straight away.
     if (window.matchMedia(COMPACT).matches) return setP((i + 0.8) / STEPS.length);
     const el = ref.current;
     const top = el.getBoundingClientRect().top + window.scrollY;
-    const at = (i + (i === 3 ? 0.8 : 0.4)) / STEPS.length;
+    const at = (i + (i === 3 || i === 0 ? 0.8 : 0.4)) / STEPS.length;
     window.scrollTo({ top: top + (el.offsetHeight - window.innerHeight) * at });
   }
 
@@ -90,8 +128,16 @@ export default function HowIWork() {
 
         <div className="how-win">
           <div className="how-bar"><i /><i /><i /><span>Apycue Inbox · {label}</span></div>
-          <div className="how-view">
-            <div className={`${scene(0)} how-notes`}>
+          <div className="how-view" ref={view}>
+            <ul className={`how-scene how-cloud${step === 0 && !picked ? " on" : ""}`} aria-hidden="true">
+              {ASKED.map((q, i) => {
+                const keep = typeof q === "number";
+                const nth = ASKED.slice(0, i).filter((x) => typeof x !== "number").length;
+                const cls = keep ? (ask >= 0.18 ? "keep" : "") : nth < dropped ? "out" : "";
+                return <li key={i} className={cls}>{keep ? QUESTIONS[q] : q}</li>;
+              })}
+            </ul>
+            <div className={`${scene(0)} how-notes${picked ? " picked" : ""}`}>
               {QUESTIONS.map((q, i) => <span key={q} style={{ "--i": i }}>{q}</span>)}
             </div>
             <ol className={`${scene(1)} how-flow`}>

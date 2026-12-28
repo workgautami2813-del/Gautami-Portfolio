@@ -5,7 +5,8 @@ import Kit from "../components/Kit";
 import WhatIDo from "../components/WhatIDo";
 import AboutPhoto from "../components/AboutPhoto";
 import WorkStack from "../components/WorkStack";
-import HowIWork from "../components/HowIWork";
+import HeroTrail from "../components/HeroTrail";
+import ProcessFlow from "../components/ProcessFlow";
 import { profile, projects, experience, skills } from "../data/content";
 
 // Short facts for the top of the page: [label, line 1, line 2].
@@ -15,13 +16,17 @@ const FACTS = [
   ["Projects led", "35+ projects", "Web and mobile"],
   ["AI workflow", "40–50% less", "Design time"],
 ];
+import { SITE, person, jsonLd } from "../data/seo";
 
 export default function Home() {
   return (
     <main className="home">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({ "@type": "ProfilePage", url: `${SITE}/`, mainEntity: person })} />
       <section className="intro" aria-labelledby="hero-title">
+        <HeroTrail />
         <div className="wrap">
           <span className="intro-line" aria-hidden="true"><i /></span>
+          <p className="intro-name">{profile.name}</p>
           <div className="intro-say">
             <Greeting />
             <h1 id="hero-title">
@@ -39,7 +44,7 @@ export default function Home() {
       </section>
 
       <div className="wrap">
-      <HowIWork />
+      <ProcessFlow home />
 
       <section className="block" id="work" aria-labelledby="work-title">
         <div className="head">
@@ -70,6 +75,7 @@ export default function Home() {
       </section>
 
       <section className="block doing" id="skills" aria-labelledby="skills-title">
+        <HeroTrail />
         <div className="head"><h2 id="skills-title">What I do</h2></div>
         <WhatIDo groups={Object.values(skills)[0]} />
       </section>

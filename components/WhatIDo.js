@@ -17,6 +17,7 @@ export default function WhatIDo({ groups }) {
 
   useEffect(() => {
     const onScroll = () => {
+      if (!list.current) return; // leaving the page
       const rows = [...list.current.children];
       const middle = window.innerHeight * 0.5;
       let best = 0;

@@ -4,6 +4,7 @@ import Contact from "../components/Contact";
 import Reveal from "../components/Reveal";
 import HoverSounds from "../components/HoverSounds";
 import { profile } from "../data/content";
+import { pageMeta } from "../data/seo";
 import "./globals.css";
 
 const sans = Geist({ subsets: ["latin"], variable: "--font-sans" });
@@ -11,8 +12,12 @@ const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["nor
 const mono = Geist_Mono({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-mono" });
 
 export const metadata = {
-  title: { default: profile.name, template: `%s · ${profile.name}` },
-  description: "Gautami Kharwar, Senior Product Designer for AI products and e-commerce. 8+ years, based in India.",
+  title: { default: `${profile.name} · ${profile.title}`, template: `%s · ${profile.name}` },
+  ...pageMeta({
+    path: "/",
+    title: `${profile.name} · ${profile.title}`,
+    description: "Gautami Kharwar is a Senior Product Designer in Surat, India, with 8+ years in AI products, SaaS and e-commerce. See case studies and resume.",
+  }),
 };
 
 export const viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };

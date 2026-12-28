@@ -4,6 +4,7 @@ import ProcessFlow from "../../../components/ProcessFlow";
 import Journey from "../../../components/Journey";
 import WorkStack from "../../../components/WorkStack";
 import { projects } from "../../../data/content";
+import { SITE, pageMeta, person, jsonLd } from "../../../data/seo";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -16,7 +17,7 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
-  return project ? { title: project.title, description: project.intro } : {};
+  return project ? { title: project.title, ...pageMeta({ path: `/work/${slug}/`, title: project.title, description: project.intro, type: "article" }) } : {};
 }
 
 export default async function CaseStudy({ params }) {
@@ -34,6 +35,13 @@ export default async function CaseStudy({ params }) {
 
   return (
     <main className="wrap case">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
+        "@type": "CreativeWork",
+        name: p.title,
+        description: p.intro,
+        url: `${SITE}/work/${p.slug}/`,
+        author: person,
+      })} />
       <Link className="back" href={backHref}>{backText}</Link>
 
       <div className={`cover c-${p.color}`}>

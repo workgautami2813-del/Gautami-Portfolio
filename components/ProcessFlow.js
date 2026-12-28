@@ -43,7 +43,8 @@ const CHECKS = [["Design review", "me"], ["Developer notes", "written"], ["Built
 
 const BAR = 44;
 
-export default function ProcessFlow() {
+// `home` uses the home page heading, lined up on the left.
+export default function ProcessFlow({ home }) {
   const ref = useRef(null);
   const canvas = useRef(null);
   const [p, setP] = useState(0);
@@ -51,13 +52,15 @@ export default function ProcessFlow() {
   const [size, setSize] = useState({ w: 0, h: 0 });
 
   useEffect(() => {
+    // Both can still fire while leaving the page, when the element is already gone.
     const onScroll = () => {
+      if (!ref.current) return;
       const box = ref.current.getBoundingClientRect();
       if (box.top < window.innerHeight * 0.6) setSeen(true);
       const at = Math.min(1, Math.max(0, -box.top / (box.height - window.innerHeight)));
       setP(Math.round(at * 250) / 250);
     };
-    const measure = () => setSize({ w: canvas.current.clientWidth, h: canvas.current.clientHeight });
+    const measure = () => canvas.current && setSize({ w: canvas.current.clientWidth, h: canvas.current.clientHeight });
     const ro = new ResizeObserver(measure);
     ro.observe(canvas.current);
     measure();
@@ -110,9 +113,12 @@ export default function ProcessFlow() {
   const badge = step === 0 ? `${shown} new requests` : step === 1 ? (sorted ? "6 that matter" : `${NOTES.length} requests`) : step === 2 ? (wipe === 0 ? "Wireframe" : wire ? "Wireframe → final UI" : SCREENS[screen].tab) : step === 3 ? (p >= 0.74 ? "0 open · shipped ✓" : "6 that matter") : "10+ hotels in year one";
 
   return (
-    <section className="flowx" id="process" ref={ref} aria-labelledby="process-title">
+    <section className={`flowx${home ? " home-flow" : ""}`} id="process" ref={ref} aria-labelledby="process-title">
       <div className="flowx-stage">
-        <h2 id="process-title">One designer, <span>one job:</span> an inbox hotel staff can trust.</h2>
+        {home
+          ? <h2 id="process-title">How I work: <span>ask first, draw later.</span></h2>
+          : <h2 id="process-title">One designer, <span>one job:</span> an inbox hotel staff can trust.</h2>}
+        {home && <p className="flowx-sub">Follow one real project: the Apycue Inbox, where hotel teams and an AI agent reply to guests.</p>}
         <ol className="flowx-steps">
           {STEPS.map((name, i) => (
             <li key={name} className={i <= step ? "passed" : ""}>

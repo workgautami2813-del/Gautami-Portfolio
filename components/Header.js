@@ -2,9 +2,12 @@
 
 import { profile } from "../data/content";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 export default function Header() {
+  // Case study pages keep a short header, without the home section links.
+  const inWork = usePathname().startsWith("/work/");
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
@@ -35,13 +38,13 @@ export default function Header() {
   const close = () => setOpen(false);
   const tel = `tel:${profile.phone.replace(/\s/g, "")}`;
   const resume = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/Gautami-Kharwar-Resume.pdf?v=2`;
-  const links = [["Process", "/#process"], ["Work", "/#work"], ["Experience", "/#experience"], ["About", "/#about"]];
+  const links = inWork ? [] : [["Process", "/#process"], ["Work", "/#work"], ["Experience", "/#experience"], ["About", "/#about"]];
 
   return (
     <header className={`top${scrolled ? " scrolled" : ""}${open ? " open" : ""}`}>
       <div className="wrap">
         <Link className="brand" href="/" aria-label="Gautami Kharwar, home" onClick={close}>
-          {profile.name}
+          <img className="logo" src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/g-logo.svg`} alt="" width="26" height="25" />
         </Link>
         <nav className="nav" aria-label="Main">
           {links.map(([name, href]) => (

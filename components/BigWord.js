@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-// Colour blobs in the portfolio's colours: [colour, offset x, offset y, radius], in the drawing's 1000 x 290 units.
+// Colour blobs in the portfolio's colours: [colour, offset x, offset y, radius], in the drawing's 1000 x 232 units.
 const BLOBS = [
   ["#FF5A1F", 0, 0, 260], // accent
   ["#F4F2EC", 150, -40, 150], // cream
@@ -38,7 +38,7 @@ export default function BigWord({ text }) {
     const move = (e) => {
       const box = el.getBoundingClientRect();
       to.x = ((e.clientX - box.left) / box.width) * 1000;
-      to.y = ((e.clientY - box.top) / box.height) * 290;
+      to.y = ((e.clientY - box.top) / box.height) * 232;
       if (!active) {
         active = true;
         at.x = to.x;
@@ -67,7 +67,7 @@ export default function BigWord({ text }) {
   }, []);
 
   return (
-    <svg ref={svg} className="bigword" viewBox="0 0 1000 290" role="img" aria-label={text}>
+    <svg ref={svg} className="bigword" viewBox="0 0 1000 232" role="img" aria-label={text}>
       <defs>
         <clipPath id="bigword-clip"><text {...WORD}>{text}</text></clipPath>
         {BLOBS.map(([colour], i) => (
