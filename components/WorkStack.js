@@ -65,7 +65,6 @@ export default function WorkStack({ projects }) {
               {p.cardImage ? <img src={`${base}${p.cardImage.src}`} alt={p.cardImage.alt} width="1280" height="720" /> : <CardArt type={p.art} />}
             </div>
           </div>
-          <span className="sc-view" aria-hidden="true">View case →</span>
         </Link>
       ))}
     </div>

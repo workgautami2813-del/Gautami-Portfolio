@@ -711,9 +711,36 @@ section.block{padding-block:72px 8px}
 /* Card hover: the cropped screen steps back so the whole screen is visible */
 .sc-art{container-type:size}
 .sc-art img{width:calc((100cqh - 64px) * var(--r,1.6));height:calc(100cqh - 64px);transition:width .6s var(--ease),height .6s var(--ease),left .6s var(--ease),top .6s var(--ease)}
-.sc-view{position:absolute;left:72.5%;bottom:30px;translate:-50% 14px;opacity:0;padding:14px 24px;border-radius:999px;background:var(--accent);color:#fff;font:600 15px/1 var(--f-body);white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.25);pointer-events:none;transition:opacity .3s,translate .4s var(--ease)}
 @media (hover:hover){
-  .sc:hover .sc-art img,.sc:focus-visible .sc-art img{--w:min(calc(100cqw - 48px),calc((100cqh - 112px) * var(--r,1.6)));width:var(--w);height:calc(var(--w) / var(--r,1.6));left:calc((100cqw - var(--w)) / 2);top:calc((100cqh - var(--w) / var(--r,1.6)) / 2 - 28px)}
-  .sc:hover .sc-view,.sc:focus-visible .sc-view{opacity:1;translate:-50% 0}
+  .sc:hover .sc-art img,.sc:focus-visible .sc-art img{--w:min(calc(100cqw - 48px),calc((100cqh - 48px) * var(--r,1.6)));width:var(--w);height:calc(var(--w) / var(--r,1.6));left:calc((100cqw - var(--w)) / 2);top:calc((100cqh - var(--w) / var(--r,1.6)) / 2)}
 }
-@media (max-width:860px){.sc-view{display:none}}
+
+/* Sticky notes use only the theme colours: orange, grey, white and charcoal */
+.board section:nth-child(1) li{--note:var(--accent);color:#fff}
+.board section:nth-child(3) li{--note:var(--bg);border:1px solid #D4D4D8}
+.how-notes span{background:var(--accent);color:#fff}
+.how-notes span:nth-child(2){background:var(--surface);color:var(--ink)}
+.how-notes span:nth-child(3){background:var(--bg);color:var(--ink);border:1px solid #D4D4D8}
+.how-notes span:nth-child(4){background:var(--charcoal);color:#fff}
+.tag{background:var(--surface)}
+
+/* Header call button: solid orange with the phone number */
+.nav a.btn.call,.nav a.btn.call:hover{display:inline-flex;align-items:center;gap:9px;background:var(--accent);border-color:var(--accent);color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;transition:translate .25s var(--ease),box-shadow .25s}
+.nav a.btn.call:hover{translate:0 -2px;box-shadow:0 10px 22px rgba(191,71,28,.35)}
+.nav a.btn.call::after{content:none}
+.call svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:420px){.nav a.btn.call{display:inline-flex;justify-content:center;width:44px;height:44px;padding:0;border-radius:50%}.call span{display:none}}
+
+/* One panel style everywhere: plain light grey, no checks or dots */
+.hero .proof,.board{background:var(--surface);border:0;border-radius:var(--r-card)}
+.hero .proof>div{background:var(--bg);box-shadow:0 12px 28px rgba(0,0,0,.09)}
+.hero .proof>div:hover{box-shadow:0 20px 34px rgba(0,0,0,.14)}
+.hero .proof>div::before{background:rgba(191,71,28,.3);box-shadow:none}
+.hero .proof b{color:var(--accent)}
+.board section:nth-child(2) li{--note:#E4E4E7}
+.board section:nth-child(3) li{border:0}
+
+/* Numbers panel: plain black, no effect */
+.hero .proof{background:var(--charcoal)}
+.hero .proof>div{box-shadow:0 18px 32px rgba(0,0,0,.35)}
+.hero .proof>div::before{background:rgba(255,255,255,.4)}

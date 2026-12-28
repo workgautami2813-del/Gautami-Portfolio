@@ -1,5 +1,6 @@
 "use client";
 
+import { profile } from "../data/content";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -22,6 +23,7 @@ export default function Header() {
   }, []);
 
   const close = () => setOpen(false);
+  const tel = `tel:${profile.phone.replace(/\s/g, "")}`;
   const links = [["Process", "/#process"], ["Work", "/#work"], ["Experience", "/#experience"], ["About", "/#about"]];
 
   return (
@@ -34,7 +36,10 @@ export default function Header() {
           {links.map(([name, href]) => (
             <Link key={name} href={href} className="hide-sm">{name}</Link>
           ))}
-          <a className="btn" href="#contact" onClick={close}>Get in touch</a>
+          <a className="btn call" href={tel} aria-label={`Call Gautami on ${profile.phone}`} onClick={close}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
+            <span>{profile.phone}</span>
+          </a>
           <button type="button" className="burger" aria-expanded={open} aria-controls="phone-menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>
             <i /><i />
           </button>
