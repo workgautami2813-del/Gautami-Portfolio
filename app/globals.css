@@ -1307,3 +1307,6 @@ h1,h2,h3{font-weight:400}
 /* Inner pages: keep "All work" clear of the floating header */
 main.case{padding-top:120px}
 @media (max-width:860px){main.case{padding-top:96px}.foot-links nav{row-gap:0!important}}
+/* White request notes */
+.notes li{background:#fff}
+.notes li.struck{background:linear-gradient(var(--accent),var(--accent)) no-repeat 14px 64%/calc(100% - 28px) 2px,#fff}
